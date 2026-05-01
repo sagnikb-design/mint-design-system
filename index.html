@@ -452,24 +452,24 @@
     .type-row-left { display: flex; flex-direction: column; gap: 2px; }
 
     .type-row-name {
-      font-size: 11px; font-weight: 500; font-family: 'Sohne', sans-serif;
-      color: var(--text-secondary); letter-spacing: 0;
+      font-size: 14px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      color: var(--text-secondary); letter-spacing: 0; line-height: 20px;
     }
     .type-row-usage {
-      font-size: 10px; font-family: 'GrowwSans', sans-serif;
-      color: var(--text-faint); letter-spacing: 0;
+      font-size: 12px; font-family: 'GrowwSans', sans-serif;
+      color: var(--text-muted); letter-spacing: 0; line-height: 18px;
     }
 
     .type-meta {
       display: flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .type-meta-size {
-      font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
-      color: var(--text-secondary);
+      font-family: 'Sohne', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--text-secondary); line-height: 20px;
     }
     .type-meta-detail {
-      font-size: 10px; color: var(--text-faint);
-      font-family: 'GrowwSans', sans-serif;
+      font-size: 12px; color: var(--text-muted);
+      font-family: 'GrowwSans', sans-serif; line-height: 18px;
     }
 
     .type-sample { color: var(--text-primary); letter-spacing: 0; display: block; }
@@ -683,9 +683,9 @@
 
     .brand-coming-soon {
       font-family: 'Sohne', sans-serif; font-size: 9px; font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0.1em;
+      text-transform: uppercase; letter-spacing: 0;
       background: #F3F8E7; color: #697832;
-      padding: 3px 1px 3px 7px; border-radius: 5px;
+      padding: 3px 7px; border-radius: 5px;
       white-space: nowrap; display: flex; align-items: center;
     }
     :root[data-mode="dark"] .brand-coming-soon {
