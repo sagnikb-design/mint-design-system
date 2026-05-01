@@ -495,7 +495,7 @@
     .overview-card-name { font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 2px; }
     .overview-card-count { font-size: 32px; font-weight: 500; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1; font-family: 'Sohne', sans-serif; }
     .overview-card-count-row { display: flex; align-items: baseline; }
-    .overview-dots { display: flex; gap: 4px; margin-top: 32px; flex-wrap: wrap; }
+    .overview-dots { display: flex; gap: 4px; margin-top: auto; padding-top: 20px; flex-wrap: wrap; }
     .overview-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--swatch-border); }
 
     /* ── 25/75 two-column section layout ── */
@@ -1771,19 +1771,19 @@
       if (c.id === 'typography-display') {
         // All display sizes largest→smallest, Sohne, baseline aligned
         const tokens = [...TYPE_TOKENS.display].reverse();
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:6px;overflow:visible;">${
+        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
           tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-heading') {
         // All heading sizes largest→smallest, Sohne, baseline aligned
         const tokens = [...TYPE_TOKENS.heading].reverse();
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:5px;overflow:visible;">${
+        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
           tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;${t.textTransform ? 'text-transform:uppercase;letter-spacing:0.1em;' : ''}">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-body') {
         // All body sizes largest→smallest, GrowwSans, baseline aligned
         const tokens = [...TYPE_TOKENS.body].reverse();
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;overflow:visible;">${
+        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
           tokens.map(t => `<span style="font-family:'GrowwSans',sans-serif;font-size:${t.size}px;font-weight:${t.weight};color:${textColor};line-height:1;">Aa</span>`).join('')
         }</div>`;
       } else {
