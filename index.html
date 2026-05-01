@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groww Design System</title>
+  <style>
+    /* ── Fonts ── */
+    @font-face {
+      font-family: 'Sohne';
+      src: url('typography/Sohne-Kraftig.otf') format('opentype');
+      font-weight: 500; font-style: normal;
+    }
+    @font-face {
+      font-family: 'GrowwSans';
+      src: url('typography/GrowwSans-Regular.otf') format('opentype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'GrowwSans';
+      src: url('typography/GrowwSans-Medium.otf') format('opentype');
+      font-weight: 500; font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    /* ── Theme tokens — resolved from design system ──────────────────────
+       Light:  backgroundPrimary=neutrals/1, SurfaceZ1=neutrals/1, SurfaceZ2=neutrals/1
+               borderPrimary=neutrals/4, contentPrimary=neutrals/12, Secondary=10, Tertiary=9
+       Dark:   backgroundPrimary=dark/1, SurfaceZ1=dark/2, SurfaceZ2=dark/3
+               borderPrimary=dark/4, contentPrimary=dark/12, Secondary=10, Tertiary=9
+    ── */
+    :root[data-mode="light"] {
+      --bg:            #F7F7F7; /* backgroundSecondary — page canvas */
+      --bg-header:     #FFFFFF; /* backgroundSurfaceZ1 */
+      --surface:       #FFFFFF; /* backgroundSurfaceZ1 */
+      --surface-2:     #EFF0F1; /* backgroundTertiary — chips, hover fills */
+      --border:        #E7E8E9; /* borderPrimary = neutrals/light/4 */
+      --border-hover:  #CDCECF; /* neutrals/light/7 */
+      --text-primary:  #353839; /* contentPrimary = neutrals/light/12 */
+      --text-secondary:#7F8283; /* contentSecondary = neutrals/light/10 */
+      --text-muted:    #898C8E; /* contentTertiary = neutrals/light/9 */
+      --text-faint:    #BABBBC; /* neutrals/light/8 — paths, dim labels */
+      --text-accent:   #04B488; /* contentAccent = Groww green */
+      --nav-hover-bg:       #EFF0F1; /* backgroundTransparentHoverOnSurfaceZ1 = neutrals/light/3 */
+      --nav-active-bg:      #E9FAF3; /* backgroundAccentSubtle = hues/green/light/02 */
+      --nav-active-hover-bg:#E0F8EE; /* backgroundAccentSubtleHover = hues/green/light/03 */
+      --nav-active-color:   #00825C; /* contentOnAccentSubtle  = hues/green/light/11 */
+      --swatch-border: rgba(0,0,0,0.07);
+      --shadow:        rgba(0,0,0,0.10);
+    }
+
+    :root[data-mode="dark"] {
+      --bg:            #060809; /* backgroundPrimary = neutrals/dark/1 */
+      --bg-header:     #151819; /* backgroundSurfaceZ1 = neutrals/dark/2 */
+      --surface:       #151819; /* backgroundSurfaceZ1 = neutrals/dark/2 */
+      --surface-2:     #1E2224; /* backgroundSurfaceZ2 = neutrals/dark/3 */
+      --border:        #252A2C; /* borderPrimary = neutrals/dark/4 */
+      --border-hover:  #363B3D; /* neutrals/dark/6 */
+      --text-primary:  #F2F5F7; /* contentPrimary = neutrals/dark/12 */
+      --text-secondary:#989EA0; /* contentSecondary = neutrals/dark/10 */
+      --text-muted:    #696E70; /* contentTertiary = neutrals/dark/9 */
+      --text-faint:    #44494B; /* neutrals/dark/7 — paths, dim labels */
+      --text-accent:   #04B488; /* contentAccent = Groww green (same pivot step) */
+      --nav-hover-bg:       #1E2224; /* backgroundTransparentHoverOnSurfaceZ1 = neutrals/dark/3 */
+      --nav-active-bg:      #0F251D; /* backgroundAccentSubtle = hues/green/dark/02 */
+      --nav-active-hover-bg:#0C2E22; /* backgroundAccentSubtleHover = hues/green/dark/03 */
+      --nav-active-color:   #46D5A7; /* contentOnAccentSubtle  = hues/green/dark/11 */
+      --swatch-border: rgba(255,255,255,0.05);
+      --shadow:        rgba(0,0,0,0.5);
+    }
+
+    body {
+      font-family: 'GrowwSans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 13px;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Sohne for all headings, display numbers, and numeric values */
+    .section-heading,
+    .overview-total-count,
+    .overview-card-count,
+    .sohne { font-family: 'Sohne', sans-serif; font-weight: 500; }
+
+    /* ── Header ── */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      height: 52px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+
+    .logo { font-size: 18px; line-height: 28px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-primary); letter-spacing: 0; }
+
+    .badge {
+      font-size: 10px; font-weight: 600;
+      background: var(--surface-2); color: var(--text-muted);
+      padding: 2px 8px; border-radius: 100px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+
+    .mode-toggle {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .mode-btn {
+      border: none; background: transparent;
+      color: var(--text-secondary); padding: 5px 13px;
+      border-radius: 6px; cursor: pointer;
+      font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      transition: background 120ms ease, color 120ms ease, transform 100ms var(--ease-out);
+    }
+    .mode-btn:active { transform: scale(0.96); }
+    .mode-btn.active { background: var(--border); color: var(--text-primary); }
+
+    /* ── Layout ── */
+    .layout { display: flex; height: calc(100vh - 52px); }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 196px; min-width: 196px;
+      border-right: 1px solid var(--border);
+      padding: 20px 0;
+      overflow-y: auto;
+      background: var(--bg-header);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .sidebar-group { margin-bottom: 20px; }
+
+    .sidebar-label {
+      font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em;
+      padding: 0 16px 8px;
+    
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px;
+      color: var(--text-secondary);
+      font-size: 16px; line-height: 24px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      letter-spacing: 0; text-transform: none;
+      cursor: pointer;
+      border-left: none;
+      position: relative; z-index: 1;
+      transition: color 120ms ease, background 100ms ease;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--text-primary); background: var(--nav-hover-bg); }
+    .nav-item.active { color: var(--nav-active-color); background: transparent; }
+    .nav-item.active:hover { background: transparent; }
+
+    .nav-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor; opacity: 0.4; flex-shrink: 0;
+    }
+    .nav-item.active .nav-dot { opacity: 1; }
+
+    /* Sliding indicator */
+    .nav-indicator {
+      position: absolute; left: 0; right: 0; top: 0;
+      border-left: 2px solid var(--nav-active-color);
+      background: var(--nav-active-bg);
+      border-radius: 0 6px 6px 0;
+      pointer-events: none; opacity: 0; z-index: 0;
+      transition:
+        transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+        height 200ms cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 160ms ease,
+        background 200ms ease,
+        border-color 200ms ease;
+      will-change: transform;
+    }
+    .nav-item.active .nav-dot { opacity: 1; }
+
+    /* ── Main ── */
+    .main { flex: 1; overflow-y: auto; padding: 32px 36px; }
+
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .section-heading {
+      font-size: 20px; font-weight: 700;
+      color: var(--text-primary); letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+      max-width: 560px; margin-bottom: 32px;
+    }
+
+    /* ── Static tokens ── */
+    .static-row { display: flex; gap: 8px; margin-bottom: 36px; }
+
+    .static-chip {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 16px;
+      cursor: pointer; transition: border-color 0.1s, background 0.2s;
+    }
+    .static-chip:hover { border-color: var(--border-hover); }
+
+    .static-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--swatch-border);
+      flex-shrink: 0;
+    }
+
+    .static-info { display: flex; flex-direction: column; gap: 2px; }
+    .static-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .static-path { font-size: 10px; color: var(--text-muted); font-family: 'GrowwSans', sans-serif; }
+    .static-hex  { font-size: 11px; color: var(--text-secondary); font-family: 'GrowwSans', sans-serif; }
+
+    /* ── Emil Kowalski easing system ── */
+    :root {
+      --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    /* ── Refined swatch transitions ── */
+    .palette-grid { display: flex; flex-direction: column; gap: 20px; }
+
+    .color-group {}
+
+    .group-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .group-name {
+      font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em;
+    }
+
+    .group-brand-badge {
+      font-size: 9px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      background: var(--surface-2); color: var(--text-secondary);
+      padding: 1px 7px; border-radius: 4px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .group-path {
+      font-size: 10px; color: var(--text-faint);
+      font-family: 'GrowwSans', sans-serif;
+      margin-left: auto;
+    }
+
+    .swatch-row { display: flex; gap: 5px; }
+
+    .swatch-item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 5px;
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--swatch-border);
+      transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+      will-change: transform;
+    }
+    .swatch:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+    .swatch:active { transform: scale(0.97); }
+
+    .swatch-step { font-size: 9px; color: var(--text-muted); font-weight: 500; font-family: 'Sohne', sans-serif; letter-spacing: 0; }
+    .swatch-hex  { font-size: 9px; color: var(--text-secondary); font-family: 'Sohne', sans-serif; font-weight: 500; letter-spacing: 0; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); margin: 4px 0 32px; }
+
+    /* ── Coming soon ── */
+    .coming-soon {
+      display: flex; align-items: center; justify-content: center;
+      height: 180px; color: var(--text-muted); font-size: 13px;
+      border: 1px dashed var(--border); border-radius: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Brand dropdown ── */
+    .brand-dropdown { position: relative; }
+
+    .brand-trigger {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-secondary); border-radius: 8px;
+      padding: 5px 10px 5px 8px;
+      font-size: 12px; font-weight: 500;
+      cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease, transform 100ms var(--ease-out);
+    }
+    .brand-trigger:hover { border-color: var(--border-hover); }
+    .brand-trigger:active { transform: scale(0.97); }
+
+    .brand-logo-img {
+      width: 20px; height: 20px; border-radius: 4px;
+      object-fit: contain; flex-shrink: 0;
+    }
+
+    .brand-trigger-name { color: var(--text-primary); font-family: 'Sohne', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0; }
+
+    .brand-trigger svg { color: var(--text-muted); flex-shrink: 0; transition: transform 200ms var(--ease-out); }
+    .brand-dropdown.open .brand-trigger svg { transform: rotate(180deg); }
+
+    .brand-menu {
+      position: absolute; top: calc(100% + 6px); right: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px;
+      min-width: 176px; z-index: 200;
+      box-shadow: 0 8px 24px var(--shadow);
+      /* animate instead of display:none */
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      transform-origin: top right;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .brand-dropdown.open .brand-menu {
+      pointer-events: auto;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .brand-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px; border-radius: 7px;
+      cursor: pointer;
+      font-family: 'Sohne', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0;
+      color: var(--text-secondary);
+      transition: background 100ms ease, color 100ms ease, transform 100ms var(--ease-out);
+      /* stagger-in from closed state */
+      opacity: 0; transform: translateY(6px);
+    }
+    .brand-dropdown.open .brand-option {
+      opacity: 1; transform: translateY(0);
+    }
+    /* stagger delays */
+    .brand-dropdown.open .brand-option:nth-child(1) { transition: opacity 180ms 20ms var(--ease-out), transform 180ms 20ms var(--ease-out), background 100ms ease, color 100ms ease; }
+    .brand-dropdown.open .brand-option:nth-child(2) { transition: opacity 180ms 50ms var(--ease-out), transform 180ms 50ms var(--ease-out), background 100ms ease, color 100ms ease; }
+    .brand-dropdown.open .brand-option:nth-child(3) { transition: opacity 180ms 80ms var(--ease-out), transform 180ms 80ms var(--ease-out), background 100ms ease, color 100ms ease; }
+    .brand-dropdown.open .brand-option:nth-child(4) { transition: opacity 180ms 110ms var(--ease-out), transform 180ms 110ms var(--ease-out), background 100ms ease, color 100ms ease; }
+    .brand-dropdown.open .brand-option:nth-child(5) { transition: opacity 180ms 140ms var(--ease-out), transform 180ms 140ms var(--ease-out), background 100ms ease, color 100ms ease; }
+
+    .brand-option:hover { background: var(--surface-2); color: var(--text-primary); }
+    .brand-option:active { transform: scale(0.98); }
+    .brand-option.active { color: var(--text-primary); }
+    .brand-option img { width: 20px; height: 20px; border-radius: 4px; object-fit: contain; flex-shrink: 0; }
+    .brand-option span { flex: 1; }
+    .brand-check { width: 14px; height: 14px; flex-shrink: 0; color: var(--text-primary); opacity: 0; transition: opacity 120ms ease; }
+    .brand-option.active .brand-check { opacity: 1; }
+
+    /* ── Brand dropdown ── */
+    .role-groups { display: flex; flex-direction: column; gap: 20px; }
+
+    .role-group {
+      border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+
+    .role-group-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 32px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .role-group-name {
+      font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em;
+    }
+
+    .role-group-hue {
+      font-size: 10px; color: var(--text-faint);
+      font-family: 'Sohne', sans-serif; font-weight: 500; letter-spacing: 0;
+    }
+
+    .role-subgroup-label {
+      padding: 6px 32px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em;
+    }
+
+    .role-token-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 9px 32px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+    .role-token-row:last-child { border-bottom: none; }
+    .role-token-row:hover { background: var(--surface-2); }
+
+    .role-swatch {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid var(--swatch-border);
+    }
+
+    .role-token-name {
+      flex: 1; font-size: 12px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      color: var(--text-primary); letter-spacing: 0;
+    }
+
+    .role-reference {
+      font-size: 10px; color: var(--text-secondary);
+      font-family: 'Sohne', sans-serif; font-weight: 500; letter-spacing: 0;
+    }
+
+    /* ── Typography rows ── */
+    .type-group { margin-bottom: 32px; }
+
+    .type-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      border-radius: 0;
+      transition: background 100ms ease, padding 100ms ease;
+    }
+    .type-row:hover { background: var(--surface-2); padding: 14px 12px; margin: 0 -12px; border-bottom-color: transparent; border-radius: 8px; }
+    .type-row:active { transform: scale(0.995); }
+
+    .type-row-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; margin-bottom: 6px;
+    }
+
+    .type-row-left { display: flex; flex-direction: column; gap: 2px; }
+
+    .type-row-name {
+      font-size: 11px; font-weight: 500; font-family: 'Sohne', sans-serif;
+      color: var(--text-secondary); letter-spacing: 0;
+    }
+    .type-row-usage {
+      font-size: 10px; font-family: 'GrowwSans', sans-serif;
+      color: var(--text-faint); letter-spacing: 0;
+    }
+
+    .type-meta {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .type-meta-size {
+      font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .type-meta-detail {
+      font-size: 10px; color: var(--text-faint);
+      font-family: 'GrowwSans', sans-serif;
+    }
+
+    .type-sample { color: var(--text-primary); letter-spacing: 0; display: block; }
+    .type-sample.eyebrow { letter-spacing: 0.2em; text-transform: uppercase; }
+
+    /* ── Overview ── */
+    .overview-total {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 32px; margin-bottom: 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .overview-total-left { display: flex; flex-direction: column; gap: 4px; }
+    .overview-total-count { font-size: 52px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.04em; line-height: 1; }
+    .overview-total-label { font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 4px; }
+    .overview-grid { display: grid; gap: 10px; }
+    .overview-grid-type  { grid-template-columns: repeat(3, 1fr); }
+    .overview-grid-color { grid-template-columns: repeat(4, 1fr); }
+    .overview-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px 20px;
+      cursor: pointer; transition: border-color 0.12s, background 0.12s;
+      display: flex; flex-direction: column;
+    }
+    .overview-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
+    .overview-card-name { font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 2px; }
+    .overview-card-count { font-size: 32px; font-weight: 500; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1; font-family: 'Sohne', sans-serif; }
+    .overview-card-count-row { display: flex; align-items: baseline; }
+    .overview-dots { display: flex; gap: 4px; margin-top: 32px; flex-wrap: wrap; }
+    .overview-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--swatch-border); }
+
+    /* ── 25/75 two-column section layout ── */
+    .section-layout {
+      display: grid;
+      grid-template-columns: 25% 75%;
+      gap: 40px;
+      align-items: start;
+    }
+    .section-layout .section-meta { position: sticky; top: 20px; }
+    .section-layout .section-heading { font-size: 20px; }
+    .section-layout .section-desc { margin-bottom: 0; }
+
+    /* ── Data Viz compact table ── */
+    .dv-table { display: flex; flex-direction: column; width: 100%; }
+
+    .dv-row {
+      display: grid;
+      grid-template-columns: 130px repeat(3, 1fr);
+      align-items: center;
+      padding: 8px 32px;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: background 100ms ease;
+    }
+    .dv-row:not(.dv-header):hover { background: var(--surface-2); cursor: pointer; }
+    .dv-row:not(.dv-header):active { transform: scale(0.998); }
+    .dv-header {
+      padding: 8px 32px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .dv-col-label {
+      font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .dv-name {
+      font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--text-secondary);
+    }
+
+    .dv-cell {
+      display: flex; align-items: center; gap: 10px;
+      transition: opacity 100ms ease;
+    }
+    .dv-row:hover .dv-cell { opacity: 0.85; }
+    .dv-row:hover .dv-cell:hover { opacity: 1; }
+
+    .dv-swatch {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid var(--swatch-border);
+      transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+    }
+    .dv-cell:hover .dv-swatch {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .dv-hex {
+      font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
+      color: var(--text-secondary); letter-spacing: 0;
+    }
+
+    /* ── Emil: entry animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Role token rows: press state */
+    .role-token-row:active { transform: scale(0.995); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .section.visible .type-row,
+      .section.visible .color-group,
+      .section.visible .role-group,
+      .section.visible .overview-card,
+      .section.visible .static-chip,
+      .section.visible .section-heading,
+      .section.visible .section-desc {
+        animation: fadeIn 150ms ease both;
+      }
+    }
+
+    /* ── Tooltip ── */
+    #tooltip {
+      position: fixed; z-index: 999;
+      background: #111; color: #eee;
+      padding: 6px 10px; border-radius: 6px;
+      font-size: 10px; font-family: 'GrowwSans', sans-serif;
+      pointer-events: none;
+      opacity: 0; transition: opacity 0.1s;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      line-height: 1.6;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: #111; color: #eee;
+      padding: 8px 18px; border-radius: 8px;
+      font-size: 12px; font-weight: 500;
+      opacity: 0; pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+<div id="toast"></div>
+
+<header class="header">
+  <div class="header-left">
+    <img src="logos/groww_invest.png" alt="Groww" style="width:24px;height:24px;border-radius:6px;object-fit:contain;">
+    <span class="logo">Design System</span>
+  </div>
+  <div class="header-right">
+    <div class="brand-dropdown" id="brandDropdown">
+      <button class="brand-trigger" id="brandTrigger">
+        <img class="brand-logo-img" id="brandLogoImg" src="logos/groww_invest.png" alt="Invest">
+        <span class="brand-trigger-name" id="brandTriggerName">Invest</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="brand-menu" id="brandMenu">
+        <div class="brand-option" data-value="groww-credit"   data-logo="logos/groww_credit.png"  data-name="Credit">  <img src="logos/groww_credit.png"  alt=""> <span>Credit</span>    <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+        <div class="brand-option" data-value="groww-invest"   data-logo="logos/groww_invest.png"  data-name="Invest">  <img src="logos/groww_invest.png"  alt=""> <span>Invest</span>    <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+        <div class="brand-option" data-value="groww-mf-prime" data-logo="logos/groww_prime.png"   data-name="Prime">  <img src="logos/groww_prime.png"   alt=""> <span>Prime</span>     <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+        <div class="brand-option" data-value="W"              data-logo="logos/W-logo-spaced.png" data-name="W">      <img src="logos/W-logo-spaced.png" alt=""> <span>W</span>          <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+        <div class="brand-option" data-value="915"            data-logo="logos/915.png"           data-name="915">    <img src="logos/915.png"           alt=""> <span>915</span>          <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+      </div>
+    </div>
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="light">Light</button>
+      <button class="mode-btn" data-mode="dark">Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" style="position:relative;">
+    <div class="nav-indicator" id="navIndicator"></div>
+    <!-- Overview -->
+    <div class="sidebar-group">
+      <div class="nav-item active" data-section="overview"><span class="nav-dot"></span>Overview</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-label">Type Tokens</div>
+      <div class="nav-item" data-section="typography-body"><span class="nav-dot"></span>Body</div>
+      <div class="nav-item" data-section="typography-heading"><span class="nav-dot"></span>Heading</div>
+      <div class="nav-item" data-section="typography-display"><span class="nav-dot"></span>Display</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-label">Color Tokens</div>
+      <div class="nav-item active" data-section="primitives"><span class="nav-dot"></span>Primitives</div>
+      <div class="nav-item" data-section="neutrals"><span class="nav-dot"></span>Neutrals</div>
+      <div class="nav-item" data-section="colour-roles"><span class="nav-dot"></span>Colour Roles</div>
+      <div class="nav-item" data-section="brand-semantics"><span class="nav-dot"></span>Brand Semantics</div>
+      <div class="nav-item" data-section="dataviz"><span class="nav-dot"></span>Data Viz Primitives</div>
+      <div class="nav-item" data-section="background"><span class="nav-dot"></span>Background</div>
+      <div class="nav-item" data-section="content"><span class="nav-dot"></span>Content</div>
+      <div class="nav-item" data-section="border"><span class="nav-dot"></span>Border</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- Overview -->
+    <div class="section visible" id="section-overview">
+      <h2 class="section-heading">Overview</h2>
+      <p class="section-desc">Total token count across all sections. Click a card to jump to that section.</p>
+      <div id="overview-content"></div>
+    </div>
+
+    <!-- Typography -->
+    <!-- Typography: Body -->
+    <div class="section" id="section-typography-body">
+      <h2 class="section-heading">Body</h2>
+      <p class="section-desc" style="font-family:'GrowwSans',sans-serif;font-size:14px;line-height:20px;font-weight:400;">Use Groww Sans for all body text. Regular (400) for default reading, Medium (500) for heavy variants. Click any row to copy the token name.</p>
+      <div id="typography-body-content"></div>
+    </div>
+
+    <!-- Typography: Heading -->
+    <div class="section" id="section-typography-heading">
+      <h2 class="section-heading" style="font-size:20px;line-height:32px;">Heading</h2>
+      <p class="section-desc" style="font-family:'GrowwSans',sans-serif;font-size:14px;line-height:20px;font-weight:400;">Sohne 500 only. Use heading-base by default for sections, sheets, and app bars. Eyebrow is always all-caps with 0.2em letter spacing.</p>
+      <div id="typography-heading-content"></div>
+    </div>
+
+    <!-- Typography: Display -->
+    <div class="section" id="section-typography-display">
+      <h2 class="section-heading" style="font-size:24px;line-height:32px;">Display</h2>
+      <p class="section-desc" style="font-family:'GrowwSans',sans-serif;font-size:14px;line-height:20px;font-weight:400;">Sohne 500 only. For prominent titles and hero statements. Use sparingly — one display token per screen at most.</p>
+      <div id="typography-display-content"></div>
+    </div>
+
+    <!-- Primitives -->
+    <div class="section" id="section-primitives">
+      <h2 class="section-heading">Primitives</h2>
+      <p class="section-desc">
+        Raw color values. The foundation of every semantic and component token.
+        Never reference primitives directly in components — always use a semantic token.
+        Click any swatch to copy its token path.
+      </p>
+      <div id="primitives-static"></div>
+      <div class="divider"></div>
+      <div class="palette-grid" id="primitives-palette"></div>
+    </div>
+
+    <!-- Neutrals -->
+    <div class="section" id="section-neutrals">
+      <h2 class="section-heading">Neutrals</h2>
+      <p class="section-desc">Greyscale scale used for surfaces, text, borders, and UI structure. Steps 1–12 go from lightest to darkest in light mode, and darkest to lightest in dark mode. Click any swatch to copy its token path.</p>
+      <div class="palette-grid" id="neutrals-palette"></div>
+    </div>
+
+    <div class="section" id="section-colour-roles">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Colour Roles</h2>
+          <p class="section-desc">Semantic tokens that map primitives to an intent — positive, negative, warning. Each token references a primitive and resolves its color based on the active mode. Click any row to copy the token name.</p>
+        </div>
+        <div class="role-groups" id="colour-roles-groups"></div>
+      </div>
+    </div>
+
+    <div class="section" id="section-brand-semantics">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Brand Semantics</h2>
+          <p class="section-desc">Alias tokens that give each brand its accent color identity. Same token name, different primitive reference per brand. Switch brands using the selector above. Click any row to copy the token name.</p>
+        </div>
+        <div id="brand-semantics-content"></div>
+      </div>
+    </div>
+
+    <div class="section" id="section-dataviz">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Data Viz Primitives</h2>
+          <p class="section-desc">Raw color values for charts, graphs, and data visualization. Each color family has three variants: emphasis (high contrast), base, and subtle (background tint). Click any swatch to copy its token name.</p>
+        </div>
+        <div id="dataviz-palette"></div>
+      </div>
+    </div>
+
+    <div class="section" id="section-background">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Background</h2>
+          <p class="section-desc">Use-case tokens for all background surfaces. Values are references to primitives, neutrals, or semantic tokens — resolved live based on the active mode and brand. Click any row to copy the token name.</p>
+        </div>
+        <div class="role-groups" id="background-groups"></div>
+      </div>
+    </div>
+
+    <div class="section" id="section-content">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Content</h2>
+          <p class="section-desc">Use-case tokens for text, icons, and all content elements. References neutrals, colour roles, and brand semantics. Click any row to copy the token name.</p>
+        </div>
+        <div class="role-groups" id="content-groups"></div>
+      </div>
+    </div>
+
+    <div class="section" id="section-border">
+      <div class="section-layout">
+        <div class="section-meta">
+          <h2 class="section-heading">Border</h2>
+          <p class="section-desc">Use-case tokens for borders, dividers, and outlines. Click any row to copy the token name.</p>
+        </div>
+        <div class="role-groups" id="border-groups"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  /* ── Token Data ── */
+  const TOKENS = {
+    primitives: {
+      static: [
+        { name: 'white', path: 'hues/static/white', value: 'FFFFFF' },
+        { name: 'black', path: 'hues/static/black', value: '000000' },
+      ],
+      palettes: [
+        {
+          name: 'yellow', path: 'hues/yellow',
+          light: {
+            '01': 'FEFDFB', '02': 'FFF7DE', '03': 'FFF1C3', '04': 'FFE7AA',
+            '05': 'FFDC8B', '06': 'FFCD65', '07': 'F5BC57', '08': 'E4A417',
+            '09': 'E7A71E', '10': 'DB9C00', '11': 'A16B00', '12': '4A3819',
+          },
+          dark: {
+            '01': '14120D', '02': '291F0E', '03': '2D210D', '04': '3D2800',
+            '05': '4A3200', '06': '573F12', '07': '6C5121', '08': '89682C',
+            '09': 'E7A71E', '10': 'DB9C00', '11': 'F5BC56', '12': 'FAE5C3',
+          },
+        },
+        {
+          name: 'red', path: 'hues/red',
+          light: {
+            '01': 'FFFCFB', '02': 'FFF1ED', '03': 'FFEBE6', '04': 'FFDACF',
+            '05': 'FFCBBC', '06': 'FFBBAB', '07': 'F7A895', '08': 'EE8E78',
+            '09': 'ED5533', '10': 'DF4622', '11': 'D23A15', '12': '5B291D',
+          },
+          dark: {
+            '01': '17100E', '02': '2C1711', '03': '391810', '04': '4F1509',
+            '05': '5F1D0E', '06': '6F2A1A', '07': '883A29', '08': 'AF4B35',
+            '09': 'FF5E3B', '10': 'F1512E', '11': 'FF9479', '12': 'FFD5CA',
+          },
+        },
+        {
+          name: 'green', path: 'hues/green',
+          light: {
+            '01': 'FAFEFC', '02': 'E9FAF3', '03': 'E0F8EE', '04': 'CDF3E3',
+            '05': 'B7ECD6', '06': '9CE2C6', '07': '75D3B0', '08': '24BF92',
+            '09': '04B488', '10': '00A87D', '11': '00825C', '12': '0D3D2E',
+          },
+          dark: {
+            '01': '0C1411', '02': '0F251D', '03': '0C2E22', '04': '043C2B',
+            '05': '084936', '06': '145742', '07': '1E6951', '08': '227F62',
+            '09': '04B488', '10': '00A87D', '11': '46D5A7', '12': 'A7F2D4',
+          },
+        },
+        {
+          name: 'blue', path: 'hues/blue',
+          light: {
+            '01': 'FDFDFE', '02': 'F2F5FF', '03': 'EDF2FF', '04': 'E0E9FF',
+            '05': 'D1DEFF', '06': 'BFCFFF', '07': 'A9BCFF', '08': '8BA1FB',
+            '09': '5669FF', '10': '4D5FE4', '11': '4452D6', '12': '212A63',
+          },
+          dark: {
+            '01': '0E111E', '02': '161D3A', '03': '1A224C', '04': '202B67',
+            '05': '29357A', '06': '32408B', '07': '3B4C9F', '08': '4659BA',
+            '09': '617BFF', '10': '566EF1', '11': '97B1FF', '12': 'D6E1FF',
+          },
+        },
+        {
+          name: 'lilac', path: 'hues/lilac',
+          light: {
+            '01': 'FCFCFF', '02': 'F0F4FF', '03': 'EEF0FD', '04': 'E4E8FC',
+            '05': 'DADEF9', '06': 'CED4F4', '07': 'BEC5EE', '08': 'A6AFE5',
+            '09': '5E659A', '10': '51578B', '11': '5B6297', '12': '252944',
+          },
+          dark: {
+            '01': '0F1116', '02': '273651', '03': '202636', '04': '283148',
+            '05': '323D57', '06': '3E4966', '07': '4C5878', '08': '5C6B91',
+            '09': '899DD0', '10': '7E91C4', '11': 'A7B7E0', '12': 'DAE1F3',
+          },
+        },
+        {
+          name: 'gold', path: 'hues/gold', brand: 'W',
+          light: {
+            '01': 'FEFDFB', '02': 'FEF5E3', '03': 'FEF1D6', '04': 'FBE8C1',
+            '05': 'F6DEAB', '06': 'EAD19D', '07': 'DBC28D', '08': 'CAAB68',
+            '09': 'C7A865', '10': 'C09C4A', '11': '856926', '12': '252017',
+          },
+          dark: {
+            '01': '090705', '02': '241F16', '03': '262117', '04': '30291B',
+            '05': '3C321E', '06': '4A3D21', '07': '5E4C25', '08': '7A612A',
+            '09': 'C7A865', '10': 'BC9D5A', '11': 'D8B875', '12': 'F5E3BD',
+          },
+        },
+        {
+          name: '915 green', path: 'hues/915 green', brand: '915',
+          light: {
+            '01': 'FAFEFC', '02': 'E9FAF3', '03': 'E0F8EE', '04': 'CDF3E3',
+            '05': 'B7ECD6', '06': '9CE2C6', '07': '75D3B0', '08': '24BF92',
+            '09': '04B488', '10': '00A87D', '11': '00825C', '12': '0D3D2E',
+          },
+          dark: {
+            '01': '1C250F', '02': '2D3A1D', '03': '3F5229', '04': '4E6333',
+            '05': '5D753D', '06': '6D8849', '07': '7C9B54', '08': '8CAF60',
+            '09': '9EC36A', '10': 'ADD876', '11': 'BFED84', '12': 'E0F9C3',
+          },
+        },
+      ],
+    },
+    neutrals: {
+      palettes: [
+        {
+          name: 'neutrals', path: 'neutrals',
+          light: {
+            '1': 'FFFFFF', '2': 'F7F7F7', '3': 'EFF0F1', '4': 'E7E8E9',
+            '5': 'E0E1E2', '6': 'D8D9DA', '7': 'CDCECF', '8': 'BABBBC',
+            '9': '898C8E', '10': '7F8283', '11': '626465', '12': '353839',
+          },
+          dark: {
+            '1': '060809', '2': '151819', '3': '1E2224', '4': '252A2C',
+            '5': '2D3133', '6': '363B3D', '7': '44494B', '8': '5C6164',
+            '9': '696E70', '10': '989EA0', '11': 'B5BBBD', '12': 'F2F5F7',
+          },
+        },
+      ],
+    },
+    colourRoles: {
+      groups: [
+        {
+          name: 'positive', hue: 'green',
+          base: [
+            { name: 'positiveEmphasize',        light: 'hues/green/light/11', dark: 'hues/green/dark/11' },
+            { name: 'positiveBase',              light: 'hues/green/light/09', dark: 'hues/green/dark/09' },
+            { name: 'positiveSubtle',            light: 'hues/green/light/02', dark: 'hues/green/dark/02' },
+            { name: 'positiveSubtleOnSurfaceZ1', light: 'hues/green/light/02', dark: 'hues/green/dark/02' },
+            { name: 'positiveSubtleOnSurfaceZ2', light: 'hues/green/light/02', dark: 'hues/green/dark/03' },
+          ],
+          interactionStates: [
+            { name: 'positiveBaseHover',                  light: 'hues/green/light/10', dark: 'hues/green/dark/10' },
+            { name: 'positiveBasePressed',                light: 'hues/green/light/10', dark: 'hues/green/dark/10' },
+            { name: 'positiveSubtleHover',                light: 'hues/green/light/03', dark: 'hues/green/dark/03' },
+            { name: 'positiveSubtlePressed',              light: 'hues/green/light/03', dark: 'hues/green/dark/03' },
+            { name: 'positiveSubtleHoverOnSurfaceZ1',     light: 'hues/green/light/03', dark: 'hues/green/dark/03' },
+            { name: 'positiveSubtlePressedOnSurfaceZ1',   light: 'hues/green/light/03', dark: 'hues/green/dark/03' },
+            { name: 'positiveSubtleHoverOnSurfaceZ2',     light: 'hues/green/light/03', dark: 'hues/green/dark/04' },
+            { name: 'positiveSubtlePressedOnSurfaceZ2',   light: 'hues/green/light/03', dark: 'hues/green/dark/04' },
+          ],
+        },
+        {
+          name: 'negative', hue: 'red',
+          base: [
+            { name: 'negativeEmphasize',        light: 'hues/red/light/11', dark: 'hues/red/dark/11' },
+            { name: 'negativeBase',              light: 'hues/red/light/09', dark: 'hues/red/dark/09' },
+            { name: 'negativeSubtle',            light: 'hues/red/light/02', dark: 'hues/red/dark/02' },
+            { name: 'negativeSubtleOnSurfaceZ1', light: 'hues/red/light/02', dark: 'hues/red/dark/02' },
+            { name: 'negativeSubtleOnSurfaceZ2', light: 'hues/red/light/02', dark: 'hues/red/dark/03' },
+          ],
+          interactionStates: [
+            { name: 'negativeBaseHover',                  light: 'hues/red/light/10', dark: 'hues/red/dark/10' },
+            { name: 'negativeBasePressed',                light: 'hues/red/light/10', dark: 'hues/red/dark/10' },
+            { name: 'negativeSubtleHover',                light: 'hues/red/light/03', dark: 'hues/red/dark/03' },
+            { name: 'negativeSubtlePressed',              light: 'hues/red/light/03', dark: 'hues/red/dark/03' },
+            { name: 'negativeSubtleHoverOnSurfaceZ1',     light: 'hues/red/light/03', dark: 'hues/red/dark/03' },
+            { name: 'negativeSubtlePressedOnSurfaceZ1',   light: 'hues/red/light/03', dark: 'hues/red/dark/03' },
+            { name: 'negativeSubtleHoverOnSurfaceZ2',     light: 'hues/red/light/03', dark: 'hues/red/dark/04' },
+            { name: 'negativeSubtlePressedOnSurfaceZ2',   light: 'hues/red/light/03', dark: 'hues/red/dark/04' },
+          ],
+        },
+        {
+          name: 'warning', hue: 'yellow',
+          base: [
+            { name: 'warningEmphasize',        light: 'hues/yellow/light/11', dark: 'hues/yellow/dark/11' },
+            { name: 'warningBase',              light: 'hues/yellow/light/09', dark: 'hues/yellow/dark/09' },
+            { name: 'warningSubtle',            light: 'hues/yellow/light/02', dark: 'hues/yellow/dark/02' },
+            { name: 'warningSubtleOnSurfaceZ1', light: 'hues/yellow/light/02', dark: 'hues/yellow/dark/02' },
+            { name: 'warningSubtleOnSurfaceZ2', light: 'hues/yellow/light/02', dark: 'hues/yellow/dark/03' },
+          ],
+          interactionStates: [
+            { name: 'warningBaseHover',                  light: 'hues/yellow/light/10', dark: 'hues/yellow/dark/10' },
+            { name: 'warningBasePressed',                light: 'hues/yellow/light/10', dark: 'hues/yellow/dark/10' },
+            { name: 'warningSubtleHover',                light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/03' },
+            { name: 'warningSubtlePressed',              light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/03' },
+            { name: 'warningSubtleHoverOnSurfaceZ1',     light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/03' },
+            { name: 'warningSubtlePressedOnSurfaceZ1',   light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/03' },
+            { name: 'warningSubtleHoverOnSurfaceZ2',     light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/04' },
+            { name: 'warningSubtlePressedOnSurfaceZ2',   light: 'hues/yellow/light/03', dark: 'hues/yellow/dark/04' },
+          ],
+        },
+      ],
+    },
+    brandSemantics: {
+      brands: {
+        'groww-invest':   { accent: 'green',  accentSecondary: 'blue'  },
+        'groww-credit':   { accent: 'green',  accentSecondary: 'lilac' },
+        'W':              { accent: 'gold',   accentSecondary: 'gold'  },
+        'groww-mf-prime': { accent: 'blue',   accentSecondary: 'green' },
+        '915':            { accent: 'green',  accentSecondary: 'blue', accentDarkInteraction: '915 green' },
+      },
+      // Step pattern shared across all brands — only hue changes
+      accentTokens: {
+        base: [
+          { name: 'accentEmphasize',        step: '11' },
+          { name: 'accentBase',              step: '09' },
+          { name: 'accentSubtle',            step: '02' },
+          { name: 'accentSubtleOnSurfaceZ1', step: '02' },
+          { name: 'accentSubtleOnSurfaceZ2', lightStep: '02', darkStep: '03' },
+        ],
+        interactionStates: [
+          { name: 'accentBaseHover',                  step: '10' },
+          { name: 'accentBaseSelected',               step: '10' },
+          { name: 'accentSubtleHover',                step: '03' },
+          { name: 'accentSubtleSelected',             step: '03' },
+          { name: 'accentSubtleHoverOnSurfaceZ1',     step: '03' },
+          { name: 'accentSubtleSelectedOnSurfaceZ1',  step: '03' },
+          { name: 'accentSubtleHoverOnSurfaceZ2',     lightStep: '03', darkStep: '04' },
+          { name: 'accentSubtleSelectedOnSurfaceZ2',  lightStep: '03', darkStep: '04' },
+        ],
+      },
+      accentSecondaryTokens: {
+        base: [
+          { name: 'accentSecondaryEmphasize',        step: '11' },
+          { name: 'accentSecondaryBase',              step: '09' },
+          { name: 'accentSecondarySubtle',            step: '02' },
+          { name: 'accentSecondarySubtleOnSurfaceZ1', step: '02' },
+          { name: 'accentSecondarySubtleOnSurfaceZ2', lightStep: '02', darkStep: '03' },
+        ],
+        interactionStates: [
+          { name: 'accentSecondaryBaseHover',                  step: '10' },
+          { name: 'accentSecondaryBaseSelected',               step: '10' },
+          { name: 'accentSecondarySubtleHover',                step: '03' },
+          { name: 'accentSecondarySubtleSelected',             step: '03' },
+          { name: 'accentSecondarySubtleHoverOnSurfaceZ1',     step: '03' },
+          { name: 'accentSecondarySubtleSelectedOnSurfaceZ1',  step: '03' },
+          { name: 'accentSecondarySubtleHoverOnSurfaceZ2',     lightStep: '03', darkStep: '04' },
+          { name: 'accentSecondarySubtleSelectedOnSurfaceZ2',  lightStep: '03', darkStep: '04' },
+        ],
+      },
+    },
+
+    dataViz: {
+      groups: [
+        { name: 'lilac',       light: { emphasis: '5D5C9C', base: '7A7AC6', subtle: 'F5F5FD' }, dark: { emphasis: 'ADB0EF', base: '7A7AC6', subtle: '202137' } },
+        { name: 'blue',        light: { emphasis: '4452D6', base: '5669FF', subtle: 'F2F8FF' }, dark: { emphasis: '99B0FF', base: '5669FF', subtle: '161C41' } },
+        { name: 'sky-blue',    light: { emphasis: '1879AF', base: '4DA4DD', subtle: 'ECF7FF' }, dark: { emphasis: '75C0F4', base: '4DA4DD', subtle: '102230' } },
+        { name: 'mint-green',  light: { emphasis: '00825C', base: '04B488', subtle: 'E9FAF3' }, dark: { emphasis: '46D5A7', base: '04B488', subtle: '0E261D' } },
+        { name: 'olive-green', light: { emphasis: '697832', base: 'A1B55C', subtle: 'F3F8E7' }, dark: { emphasis: 'AEC269', base: 'A1B55C', subtle: '1E2117' } },
+        { name: 'yellow',      light: { emphasis: '947400', base: 'FCCE00', subtle: 'FFF8D4' }, dark: { emphasis: 'FFD111', base: 'FCCE00', subtle: '241E0B' } },
+        { name: 'orange',      light: { emphasis: 'B26300', base: 'F59817', subtle: 'FFF2DE' }, dark: { emphasis: 'FFA52F', base: 'F59817', subtle: '291A0C' } },
+        { name: 'red',         light: { emphasis: 'D93C17', base: 'FF5E3B', subtle: 'FFEEE9' }, dark: { emphasis: 'FF9479', base: 'FF5E3B', subtle: '2D1711' } },
+        { name: 'magenta',     light: { emphasis: 'C03370', base: 'C73A75', subtle: 'FEF1F4' }, dark: { emphasis: 'FF8AB7', base: 'C73A75', subtle: '31111D' } },
+        { name: 'brown',       light: { emphasis: '885854', base: '9D615C', subtle: 'FCF2F1' }, dark: { emphasis: 'E9A7A1', base: '9D615C', subtle: '271A18' } },
+        { name: 'grey',        light: { emphasis: '586679', base: '808FA3', subtle: 'F2F5F9' }, dark: { emphasis: 'A6B7CA', base: '808FA3', subtle: '1C1F24' } },
+      ],
+    },
+    content: {
+      groups: [
+        { label: 'content', tokens: [
+          { name:'contentPrimary',   light:'new-neutrals/light/12', dark:'new-neutrals/dark/12' },
+          { name:'contentSecondary', light:'new-neutrals/light/10', dark:'new-neutrals/dark/10' },
+          { name:'contentTertiary',  light:'new-neutrals/light/9',  dark:'new-neutrals/dark/9'  },
+        ]},
+        { label: 'content++', tokens: [
+          { name:'contentAccent',          light:'light/accent/accentBase',                   dark:'dark/accent/accentBase' },
+          { name:'contentAccentSecondary', light:'light/accentSecondary/accentSecondaryBase', dark:'dark/accentSecondary/accentSecondaryBase' },
+          { name:'contentPositive',        light:'light/positive/positiveBase',               dark:'dark/positive/positiveBase' },
+          { name:'contentNegative',        light:'light/negative/negativeBase',               dark:'dark/negative/negativeBase' },
+          { name:'contentWarning',         light:'light/warning/warningBase',                 dark:'dark/warning/warningBase' },
+          { name:'contentDisabled',        light:'new-neutrals/light/8',                      dark:'new-neutrals/dark/7' },
+          { name:'contentAlwaysDark',      light:'new-neutrals/light/12',                     dark:'new-neutrals/dark/1' },
+          { name:'contentAlwaysLight',     light:'new-neutrals/light/1',                      dark:'new-neutrals/dark/12' },
+        ]},
+        { label: 'contentOn', tokens: [
+          { name:'contentOnColour',                  light:'new-neutrals/light/1',                               dark:'new-neutrals/dark/12' },
+          { name:'contentOnAccentSubtle',            light:'light/accent/accentEmphasize',                       dark:'dark/accent/accentEmphasize' },
+          { name:'contentOnAccentSecondarySubtle',   light:'light/accentSecondary/accentSecondaryEmphasize',     dark:'dark/accentSecondary/accentSecondaryEmphasize' },
+          { name:'contentOnPositiveSubtle',          light:'light/positive/positiveEmphasize',                   dark:'dark/positive/positiveEmphasize' },
+          { name:'contentOnNegativeSubtle',          light:'light/negative/negativeEmphasize',                   dark:'dark/negative/negativeEmphasize' },
+          { name:'contentOnWarningSubtle',           light:'light/warning/warningEmphasize',                     dark:'dark/warning/warningEmphasize' },
+          { name:'contentOnColourInverse',           light:'new-neutrals/light/12',                              dark:'new-neutrals/dark/1' },
+        ]},
+        { label: 'contentInverse', tokens: [
+          { name:'contentInversePrimary',   light:'new-neutrals/light/1', dark:'new-neutrals/dark/1' },
+          { name:'contentInverseSecondary', light:'new-neutrals/light/4', dark:'new-neutrals/dark/4' },
+        ]},
+      ],
+    },
+
+    border: {
+      groups: [
+        { label: 'border', tokens: [
+          { name:'borderPrimary', light:'new-neutrals/light/4', dark:'new-neutrals/dark/4' },
+        ]},
+        { label: 'border++', tokens: [
+          { name:'borderNeutral',         light:'new-neutrals/light/12',                     dark:'new-neutrals/dark/12' },
+          { name:'borderAccent',          light:'light/accent/accentBase',                   dark:'dark/accent/accentBase' },
+          { name:'borderAccentSecondary', light:'light/accentSecondary/accentSecondaryBase', dark:'dark/accentSecondary/accentSecondaryBase' },
+          { name:'borderPositive',        light:'light/positive/positiveBase',               dark:'dark/positive/positiveBase' },
+          { name:'borderNegative',        light:'light/negative/negativeBase',               dark:'dark/negative/negativeBase' },
+          { name:'borderWarning',         light:'light/warning/warningBase',                 dark:'dark/warning/warningBase' },
+          { name:'borderDisabled',        light:'new-neutrals/light/3',                      dark:'new-neutrals/dark/3' },
+        ]},
+        { label: 'onSurface / Z1 / border', tokens: [
+          { name:'borderPrimaryOnSurfaceZ1',  light:'new-neutrals/light/4', dark:'new-neutrals/dark/5' },
+          { name:'borderDisabledOnSurfaceZ1', light:'new-neutrals/light/3', dark:'new-neutrals/dark/5' },
+        ]},
+        { label: 'onSurface / Z2 / border', tokens: [
+          { name:'borderPrimaryOnSurfaceZ2',  light:'new-neutrals/light/4', dark:'new-neutrals/dark/6' },
+          { name:'borderDisabledOnSurfaceZ2', light:'new-neutrals/light/3', dark:'new-neutrals/dark/6' },
+        ]},
+      ],
+    },
+  };
+
+  /* ── State ── */
+  let mode = 'light';
+  let brand = 'groww-invest';
+
+  /* ── Helpers ── */
+  function isLight(hex) {
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    return (r * 0.299 + g * 0.587 + b * 0.114) > 186;
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = `Copied  ${text}`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    });
+  }
+
+  const tooltip = document.getElementById('tooltip');
+
+  function showTip(e, path, hex) {
+    tooltip.innerHTML = `<span style="color:#aaa">${path}</span><br>#${hex}`;
+    tooltip.style.opacity = '1';
+    moveTip(e);
+  }
+
+  function moveTip(e) {
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top  = (e.clientY - 10) + 'px';
+  }
+
+  function hideTip() { tooltip.style.opacity = '0'; }
+
+  /* ── Render Static ── */
+  function renderStatic() {
+    const el = document.getElementById('primitives-static');
+    el.innerHTML = `
+      <div class="static-row">
+        ${TOKENS.primitives.static.map(t => `
+          <div class="static-chip" onclick="copyText('${t.path}')">
+            <div class="static-dot" style="background:#${t.value};${t.value === 'FFFFFF' ? 'border-color:rgba(0,0,0,0.12);' : ''}"></div>
+            <div class="static-info">
+              <span class="static-name">${t.name}</span>
+              <span class="static-path">${t.path}</span>
+              <span class="static-hex">#${t.value}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* ── Render Palettes ── */
+  function renderPalettes() {
+    const el = document.getElementById('primitives-palette');
+    el.innerHTML = TOKENS.primitives.palettes.map(p => {
+      const vals = p[mode];
+      const steps = Object.keys(vals).sort((a, b) => parseInt(a) - parseInt(b));
+
+      const brandBadge = p.brand
+        ? `<span class="group-brand-badge">${p.brand} brand</span>`
+        : '';
+
+      const swatches = steps.map(step => {
+        const hex = vals[step];
+        const tokenPath = `${p.path}/${mode}/${step}`;
+        return `
+          <div class="swatch-item" onclick="copyText('${tokenPath}')">
+            <div class="swatch" style="background:#${hex};"
+              onmouseenter="showTip(event,'${tokenPath}','${hex}')"
+              onmousemove="moveTip(event)"
+              onmouseleave="hideTip()">
+            </div>
+            <span class="swatch-step">${step}</span>
+            <span class="swatch-hex">${hex}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="color-group">
+          <div class="group-header">
+            <span class="group-name">${p.name}</span>
+            ${brandBadge}
+            <span class="group-path">${p.path}/${mode}</span>
+          </div>
+          <div class="swatch-row">${swatches}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ── Universal token reference resolver ── */
+  function resolveRef(ref) {
+    if (!ref || typeof ref !== 'string') return 'CCCCCC';
+    if (ref.startsWith('rgba(')) return null; // rgba handled by caller
+
+    // hues/color/mode/step
+    const hm = ref.match(/^hues\/(.+?)\/(light|dark)\/(\w+)$/);
+    if (hm) {
+      const p = TOKENS.primitives.palettes.find(x => x.name === hm[1]);
+      return p?.[hm[2]]?.[hm[3]] || 'CCCCCC';
+    }
+
+    // new-neutrals/mode/N or neutrals/mode/N
+    const nm = ref.match(/^(?:new-)?neutrals\/(light|dark)\/(\d+)$/);
+    if (nm) return TOKENS.neutrals.palettes[0]?.[nm[1]]?.[nm[2]] || 'CCCCCC';
+
+    // light/--dataViz-{name}[*] or dark/...
+    const dv = ref.match(/^(light|dark)\/--dataViz-(.+?)(\*?)$/);
+    if (dv) {
+      const [, m, n] = dv;
+      let colorName = n, variant = 'base';
+      if (n.endsWith('-subtle'))   { colorName = n.slice(0,-7);  variant = 'subtle'; }
+      if (n.endsWith('-emphasis')) { colorName = n.slice(0,-9); variant = 'emphasis'; }
+      return TOKENS.dataViz.groups.find(g => g.name === colorName)?.[m]?.[variant] || 'CCCCCC';
+    }
+
+    // Colour role: light/{positive|negative|warning}/[interactionStates/]{tokenName}
+    const cr = ref.match(/^(light|dark)\/(positive|negative|warning)\/(?:interactionStates\/)?(.+)$/);
+    if (cr) {
+      const [, m, role, name] = cr;
+      const grp = TOKENS.colourRoles.groups.find(g => g.name === role);
+      const tok = grp && [...grp.base, ...grp.interactionStates].find(t => t.name === name);
+      return tok ? resolveRef(tok[m]) : 'CCCCCC';
+    }
+
+    // Brand semantics: light/{accentSecondary|accent}/[interactionStates/]{tokenName}
+    const bs = ref.match(/^(light|dark)\/(accentSecondary|accent)\/(?:interactionStates\/)?(.+)$/);
+    if (bs) {
+      const [, m, role, name] = bs;
+      const cfg = TOKENS.brandSemantics.brands[brand] || TOKENS.brandSemantics.brands['groww-invest'];
+      const hue = role === 'accent' ? cfg.accent : cfg.accentSecondary;
+      const def = role === 'accent' ? TOKENS.brandSemantics.accentTokens : TOKENS.brandSemantics.accentSecondaryTokens;
+      const allToks = [...def.base, ...def.interactionStates];
+      const isIS = def.interactionStates.some(t => t.name === name);
+      const tok = allToks.find(t => t.name === name);
+      if (!tok) return 'CCCCCC';
+      const effHue = (brand === '915' && m === 'dark' && isIS && role === 'accent')
+        ? (cfg.accentDarkInteraction || hue) : hue;
+      const step = tok.step || (m === 'light' ? tok.lightStep : tok.darkStep);
+      return resolveRef(`hues/${effHue}/${m}/${step}`);
+    }
+
+    return 'CCCCCC';
+  }
+
+  /* ── Render Colour Roles ── */
+  function renderColourRoles() {
+    const el = document.getElementById('colour-roles-groups');
+    el.innerHTML = TOKENS.colourRoles.groups.map(group => {
+      const renderRows = (tokens) => tokens.map(t => {
+        const ref = t[mode];
+        const hex = resolveRef(ref);
+        return `
+          <div class="role-token-row" onclick="copyText('${t.name}')">
+            <div class="role-swatch" style="background:#${hex};"></div>
+            <span class="role-token-name">${t.name}</span>
+            <span class="role-reference">${ref}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="role-group">
+          <div class="role-group-header">
+            <span class="role-group-name">${group.name}</span>
+            <span class="role-group-hue">→ hues/${group.hue}</span>
+          </div>
+          ${renderRows(group.base)}
+          <div class="role-subgroup-label">Interaction States</div>
+          ${renderRows(group.interactionStates)}
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ── Render Brand Semantics ── */
+  function renderBrandSemantics() {
+    const el = document.getElementById('brand-semantics-content');
+    const brandCfg = TOKENS.brandSemantics.brands[brand] || TOKENS.brandSemantics.brands['groww-invest'];
+
+    function buildRef(hue, step) {
+      return `hues/${hue}/${mode}/${step}`;
+    }
+
+    function getRef(token, hue, isInteraction) {
+      // 915 uses a different hue for dark mode interaction states
+      const effectiveHue = (brand === '915' && mode === 'dark' && isInteraction && hue === brandCfg.accent)
+        ? brandCfg.accentDarkInteraction
+        : hue;
+      const step = token.step || (mode === 'light' ? token.lightStep : token.darkStep);
+      return buildRef(effectiveHue, step);
+    }
+
+    function renderGroup(label, hue, tokenDef) {
+      const baseRows = tokenDef.base.map(t => {
+        const ref = getRef(t, hue, false);
+        const hex = resolveRef(ref);
+        return `<div class="role-token-row" onclick="copyText('${t.name}')">
+          <div class="role-swatch" style="background:#${hex};"></div>
+          <span class="role-token-name">${t.name}</span>
+          <span class="role-reference">${ref}</span>
+        </div>`;
+      }).join('');
+
+      const stateRows = tokenDef.interactionStates.map(t => {
+        const ref = getRef(t, hue, true);
+        const hex = resolveRef(ref);
+        return `<div class="role-token-row" onclick="copyText('${t.name}')">
+          <div class="role-swatch" style="background:#${hex};"></div>
+          <span class="role-token-name">${t.name}</span>
+          <span class="role-reference">${ref}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="role-group">
+        <div class="role-group-header">
+          <span class="role-group-name">${label}</span>
+          <span class="role-group-hue">→ hues/${hue}</span>
+        </div>
+        ${baseRows}
+        <div class="role-subgroup-label">Interaction States</div>
+        ${stateRows}
+      </div>`;
+    }
+
+    el.innerHTML = `
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;">
+        ${brand}
+      </div>
+      <div class="role-groups">
+        ${renderGroup('accent', brandCfg.accent, TOKENS.brandSemantics.accentTokens)}
+        ${renderGroup('accent secondary', brandCfg.accentSecondary, TOKENS.brandSemantics.accentSecondaryTokens)}
+      </div>
+    `;
+  }
+
+  /* ── Render Data Viz ── */
+  function renderDataViz() {
+    const el = document.getElementById('dataviz-palette');
+    const variants = ['emphasis', 'base', 'subtle'];
+
+    // Header row
+    const header = `<div class="dv-row dv-header">
+      <div class="dv-name"></div>
+      ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
+    </div>`;
+
+    const rows = TOKENS.dataViz.groups.map(g => {
+      const vals = g[mode];
+      const circles = variants.map(v => {
+        const hex = vals[v];
+        const tokenName = `dataViz-${g.name}${v === 'base' ? '' : '-' + v}`;
+        return `<div class="dv-cell"
+          onmouseenter="showTip(event,'${tokenName}','${hex}')"
+          onmousemove="moveTip(event)"
+          onmouseleave="hideTip()"
+          onclick="copyText('${tokenName}')">
+          <div class="dv-swatch" style="background:#${hex};"></div>
+          <span class="dv-hex">${hex}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="dv-row">${circles.length ? `<div class="dv-name">${g.name}</div>${circles}` : ''}</div>`;
+    }).join('');
+
+    el.innerHTML = `<div class="dv-table">${header}${rows}</div>`;
+  }
+
+  /* ── Background token groups (generated) ── */
+  function buildBackgroundGroups() {
+    const dv  = ['lilac','blue','sky-blue','mint-green','olive-green','yellow','orange','red','magenta','brown','grey'];
+    const dvC = ['Lilac','Blue','SkyBlue','MintGreen','OliveGreen','Yellow','Orange','Red','Magenta','Brown','Grey'];
+
+    // Generate interaction-state token rows for a role
+    function isGroup(role, prefix, pw /* 'Pressed' | 'Selected' */) {
+      const r = role, p = prefix;
+      return [
+        { name:`background${p}Hover`,                        light:`light/${r}/interactionStates/${r}BaseHover`,                        dark:`dark/${r}/interactionStates/${r}BaseHover` },
+        { name:`background${p}Pressed`,                      light:`light/${r}/interactionStates/${r}Base${pw}`,                       dark:`dark/${r}/interactionStates/${r}Base${pw}` },
+        { name:`background${p}SubtleHover`,                  light:`light/${r}/interactionStates/${r}SubtleHover`,                     dark:`dark/${r}/interactionStates/${r}SubtleHover` },
+        { name:`background${p}SubtlePressed`,                light:`light/${r}/interactionStates/${r}Subtle${pw}`,                     dark:`dark/${r}/interactionStates/${r}Subtle${pw}` },
+        { name:`background${p}SubtleHoverOnSurfaceZ1`,       light:`light/${r}/interactionStates/${r}SubtleHoverOnSurfaceZ1`,          dark:`dark/${r}/interactionStates/${r}SubtleHoverOnSurfaceZ1` },
+        { name:`background${p}SubtlePressedOnSurfaceZ1`,     light:`light/${r}/interactionStates/${r}Subtle${pw}OnSurfaceZ1`,         dark:`dark/${r}/interactionStates/${r}Subtle${pw}OnSurfaceZ1` },
+        { name:`background${p}SubtleHoverOnSurfaceZ2`,       light:`light/${r}/interactionStates/${r}SubtleHoverOnSurfaceZ2`,          dark:`dark/${r}/interactionStates/${r}SubtleHoverOnSurfaceZ2` },
+        { name:`background${p}SubtlePressedOnSurfaceZ2`,     light:`light/${r}/interactionStates/${r}Subtle${pw}OnSurfaceZ2`,         dark:`dark/${r}/interactionStates/${r}Subtle${pw}OnSurfaceZ2` },
+        { name:`backgroundTransparent${p}Hover`,             light:`light/${r}/${r}Subtle`,                                           dark:`dark/${r}/${r}Subtle` },
+        { name:`backgroundTransparent${p}Pressed`,           light:`light/${r}/${r}Subtle`,                                           dark:`dark/${r}/${r}Subtle` },
+        { name:`backgroundTransparent${p}HoverOnSurfaceZ1`,  light:`light/${r}/${r}SubtleOnSurfaceZ1`,                                dark:`dark/${r}/${r}SubtleOnSurfaceZ1` },
+        { name:`backgroundTransparent${p}PressedOnSurfaceZ1`,light:`light/${r}/${r}SubtleOnSurfaceZ1`,                                dark:`dark/${r}/${r}SubtleOnSurfaceZ1` },
+        { name:`backgroundTransparent${p}HoverOnSurfaceZ2`,  light:`light/${r}/${r}SubtleOnSurfaceZ2`,                                dark:`dark/${r}/${r}SubtleOnSurfaceZ2` },
+        { name:`backgroundTransparent${p}PressedOnSurfaceZ2`,light:`light/${r}/${r}SubtleOnSurfaceZ2`,                                dark:`dark/${r}/${r}SubtleOnSurfaceZ2` },
+      ];
+    }
+
+    return [
+      { label: 'background', tokens: [
+        { name:'backgroundPrimary',   light:'new-neutrals/light/1',  dark:'new-neutrals/dark/1'  },
+        { name:'backgroundSecondary', light:'new-neutrals/light/2',  dark:'new-neutrals/dark/2'  },
+        { name:'backgroundTertiary',  light:'new-neutrals/light/3',  dark:'new-neutrals/dark/3'  },
+        { name:'backgroundTransparent', light:'rgba(255,255,255,0)', dark:'rgba(0,0,0,0)', isRgba:true },
+      ]},
+      { label: 'background++', tokens: [
+        { name:'backgroundAccent',                  light:'light/accent/accentBase',                       dark:'dark/accent/accentBase' },
+        { name:'backgroundAccentSubtle',            light:'light/accent/accentSubtle',                     dark:'dark/accent/accentSubtle' },
+        { name:'backgroundAccentSecondary',         light:'light/accentSecondary/accentSecondaryBase',     dark:'dark/accentSecondary/accentSecondaryBase' },
+        { name:'backgroundAccentSecondarySubtle',   light:'light/accentSecondary/accentSecondarySubtle',   dark:'dark/accentSecondary/accentSecondarySubtle' },
+        { name:'backgroundPositive',                light:'light/positive/positiveBase',                   dark:'dark/positive/positiveBase' },
+        { name:'backgroundPositiveSubtle',          light:'light/positive/positiveSubtle',                 dark:'dark/positive/positiveSubtle' },
+        { name:'backgroundNegative',                light:'light/negative/negativeBase',                   dark:'dark/negative/negativeBase' },
+        { name:'backgroundNegativeSubtle',          light:'light/negative/negativeSubtle',                 dark:'dark/negative/negativeSubtle' },
+        { name:'backgroundWarning',                 light:'light/warning/warningBase',                     dark:'dark/warning/warningBase' },
+        { name:'backgroundWarningSubtle',           light:'light/warning/warningSubtle',                   dark:'dark/warning/warningSubtle' },
+        { name:'backgroundDisabled',                light:'new-neutrals/light/2',                          dark:'new-neutrals/dark/2' },
+        { name:'backgroundAlwaysDark',              light:'new-neutrals/light/12',                         dark:'new-neutrals/dark/1' },
+        { name:'backgroundAlwaysLight',             light:'new-neutrals/light/1',                          dark:'new-neutrals/dark/12' },
+      ]},
+      { label: 'backgroundOverlay', tokens: [
+        { name:'backgroundOverlayPrimary',   light:'rgba(0,0,0,0.7)', dark:'rgba(0,0,0,0.7)', isRgba:true },
+        { name:'backgroundOverlaySecondary', light:'rgba(0,0,0,0.3)', dark:'rgba(0,0,0,0.5)', isRgba:true },
+      ]},
+      { label: 'backgroundSurface', tokens: [
+        { name:'backgroundSurfaceZ1',     light:'new-neutrals/light/1', dark:'new-neutrals/dark/2' },
+        { name:'backgroundSurfaceZ2',     light:'new-neutrals/light/1', dark:'new-neutrals/dark/3' },
+        { name:'backgroundSurfaceDocked', light:'new-neutrals/light/1', dark:'new-neutrals/dark/2' },
+      ]},
+      { label: 'onSurface / Z1 / background', tokens: [
+        { name:'backgroundSecondaryOnSurfaceZ1',              light:'new-neutrals/light/2',                                   dark:'new-neutrals/dark/3' },
+        { name:'backgroundTertiaryOnSurfaceZ1',               light:'new-neutrals/light/3',                                   dark:'new-neutrals/dark/4' },
+        { name:'backgroundAccentSubtleOnSurfaceZ1',           light:'light/accent/accentSubtleOnSurfaceZ1',                    dark:'dark/accent/accentSubtleOnSurfaceZ1' },
+        { name:'backgroundAccentSecondarySubtleOnSurfaceZ1',  light:'light/accentSecondary/accentSecondarySubtleOnSurfaceZ1',  dark:'dark/accentSecondary/accentSecondarySubtleOnSurfaceZ1' },
+        { name:'backgroundPositiveSubtleOnSurfaceZ1',         light:'light/positive/positiveSubtleOnSurfaceZ1',                dark:'dark/positive/positiveSubtleOnSurfaceZ1' },
+        { name:'backgroundNegativeSubtleOnSurfaceZ1',         light:'light/negative/negativeSubtleOnSurfaceZ1',                dark:'dark/negative/negativeSubtleOnSurfaceZ1' },
+        { name:'backgroundWarningSubtleOnSurfaceZ1',          light:'light/warning/warningSubtleOnSurfaceZ1',                  dark:'dark/warning/warningSubtleOnSurfaceZ1' },
+        { name:'backgroundDisabledOnSurfaceZ1',               light:'new-neutrals/light/2',                                   dark:'new-neutrals/dark/3' },
+      ]},
+      { label: 'onSurface / Z2 / background', tokens: [
+        { name:'backgroundSecondaryOnSurfaceZ2',              light:'new-neutrals/light/2',                                   dark:'new-neutrals/dark/4' },
+        { name:'backgroundTertiaryOnSurfaceZ2',               light:'new-neutrals/light/3',                                   dark:'new-neutrals/dark/5' },
+        { name:'backgroundAccentSubtleOnSurfaceZ2',           light:'light/accent/accentSubtleOnSurfaceZ2',                    dark:'dark/accent/accentSubtleOnSurfaceZ2' },
+        { name:'backgroundAccentSecondarySubtleOnSurfaceZ2',  light:'light/accentSecondary/accentSecondarySubtleOnSurfaceZ2',  dark:'dark/accentSecondary/accentSecondarySubtleOnSurfaceZ2' },
+        { name:'backgroundPositiveSubtleOnSurfaceZ2',         light:'light/positive/positiveSubtleOnSurfaceZ2',                dark:'dark/positive/positiveSubtleOnSurfaceZ2' },
+        { name:'backgroundNegativeSubtleOnSurfaceZ2',         light:'light/negative/negativeSubtleOnSurfaceZ2',                dark:'dark/negative/negativeSubtleOnSurfaceZ2' },
+        { name:'backgroundWarningSubtleOnSurfaceZ2',          light:'light/warning/warningSubtleOnSurfaceZ2',                  dark:'dark/warning/warningSubtleOnSurfaceZ2' },
+        { name:'backgroundDisabledOnSurfaceZ2',               light:'new-neutrals/light/2',                                   dark:'new-neutrals/dark/4' },
+      ]},
+      { label: 'backgroundInverse', tokens: [
+        { name:'backgroundInversePrimary', light:'new-neutrals/light/12', dark:'new-neutrals/dark/12' },
+      ]},
+      { label: 'interactionStates / neutral / bgTransparent', tokens: [
+        { name:'backgroundTransparentHover',              light:'new-neutrals/light/2', dark:'new-neutrals/dark/2' },
+        { name:'backgroundTransparentPressed',            light:'new-neutrals/light/2', dark:'new-neutrals/dark/2' },
+        { name:'backgroundTransparentHoverOnSurfaceZ1',   light:'new-neutrals/light/2', dark:'new-neutrals/dark/3' },
+        { name:'backgroundTransparentPressedOnSurfaceZ1', light:'new-neutrals/light/2', dark:'new-neutrals/dark/3' },
+        { name:'backgroundTransparentHoverOnSurfaceZ2',   light:'new-neutrals/light/2', dark:'new-neutrals/dark/4' },
+        { name:'backgroundTransparentPressedOnSurfaceZ2', light:'new-neutrals/light/2', dark:'new-neutrals/dark/4' },
+      ]},
+      { label: 'interactionStates / neutral / bgSecondary', tokens: [
+        { name:'backgroundSecondaryHover',              light:'new-neutrals/light/3', dark:'new-neutrals/dark/3' },
+        { name:'backgroundSecondaryPressed',            light:'new-neutrals/light/3', dark:'new-neutrals/dark/3' },
+        { name:'backgroundSecondaryHoverOnSurfaceZ1',   light:'new-neutrals/light/3', dark:'new-neutrals/dark/4' },
+        { name:'backgroundSecondaryPressedOnSurfaceZ1', light:'new-neutrals/light/3', dark:'new-neutrals/dark/4' },
+        { name:'backgroundSecondaryHoverOnSurfaceZ2',   light:'new-neutrals/light/3', dark:'new-neutrals/dark/5' },
+        { name:'backgroundSecondaryPressedOnSurfaceZ2', light:'new-neutrals/light/3', dark:'new-neutrals/dark/5' },
+      ]},
+      { label: 'interactionStates / neutral / bgTertiary', tokens: [
+        { name:'backgroundTertiaryHover',              light:'new-neutrals/light/4', dark:'new-neutrals/dark/4' },
+        { name:'backgroundTertiaryPressed',            light:'new-neutrals/light/4', dark:'new-neutrals/dark/4' },
+        { name:'backgroundTertiaryHoverOnSurfaceZ1',   light:'new-neutrals/light/4', dark:'new-neutrals/dark/5' },
+        { name:'backgroundTertiaryPressedOnSurfaceZ1', light:'new-neutrals/light/4', dark:'new-neutrals/dark/5' },
+        { name:'backgroundTertiaryHoverOnSurfaceZ2',   light:'new-neutrals/light/4', dark:'new-neutrals/dark/6' },
+        { name:'backgroundTertiaryPressedOnSurfaceZ2', light:'new-neutrals/light/4', dark:'new-neutrals/dark/6' },
+      ]},
+      { label: 'interactionStates / accent',          tokens: isGroup('accent',          'Accent',          'Selected') },
+      { label: 'interactionStates / accentSecondary', tokens: isGroup('accentSecondary', 'AccentSecondary', 'Selected') },
+      { label: 'interactionStates / negative',        tokens: isGroup('negative',        'Negative',        'Pressed')  },
+      { label: 'interactionStates / positive',        tokens: isGroup('positive',        'Positive',        'Pressed')  },
+      { label: 'interactionStates / warning',         tokens: isGroup('warning',         'Warning',         'Pressed')  },
+      { label: 'data-viz / background', tokens: dv.flatMap((n,i) => [
+        { name:`backgroundDataViz${dvC[i]}`,       light:`light/--dataViz-${n}`,         dark:`dark/--dataViz-${n}` },
+        { name:`backgroundDataViz${dvC[i]}Subtle`, light:`light/--dataViz-${n}-subtle*`, dark:`dark/--dataViz-${n}-subtle*` },
+      ])},
+      { label: 'data-viz / content', tokens: dv.flatMap((n,i) => [
+        { name:`contentDataViz${dvC[i]}`,       light:`light/--dataViz-${n}`,         dark:`dark/--dataViz-${n}` },
+        { name:`contentDataViz${dvC[i]}Subtle`, light:`light/--dataViz-${n}-subtle*`, dark:`dark/--dataViz-${n}-subtle*` },
+      ])},
+      { label: 'data-viz / border', tokens: dv.flatMap((n,i) => [
+        { name:`borderDataViz${dvC[i]}`,       light:`light/--dataViz-${n}`,         dark:`dark/--dataViz-${n}` },
+        { name:`borderDataViz${dvC[i]}Subtle`, light:`light/--dataViz-${n}-subtle*`, dark:`dark/--dataViz-${n}-subtle*` },
+      ])},
+      { label: 'data-viz / contentOn', tokens: dv.map((n,i) => ({
+        name:`contentOnDataViz${dvC[i]}Subtle`, light:`light/--dataViz-${n}-emphasis*`, dark:`dark/--dataViz-${n}-emphasis*`,
+      }))},
+    ];
+  }
+
+  /* ── Shared alias section renderer ── */
+  function renderAliasSection(containerId, groups) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = groups.map(group => {
+      const rows = group.tokens.map(t => {
+        const ref = t[mode];
+        let swatchStyle;
+        if (t.isRgba) {
+          swatchStyle = (ref.includes(',0)') || ref.includes(',0 '))
+            ? 'background:repeating-conic-gradient(#bbb 0% 25%,#fff 0% 50%) 0 0/8px 8px;'
+            : `background:${ref};`;
+        } else {
+          swatchStyle = `background:#${resolveRef(ref)};`;
+        }
+        return `<div class="role-token-row" onclick="copyText('${t.name}')">
+          <div class="role-swatch" style="${swatchStyle}"></div>
+          <span class="role-token-name">${t.name}</span>
+          <span class="role-reference">${ref}</span>
+        </div>`;
+      }).join('');
+      return `<div class="role-group">
+        <div class="role-group-header"><span class="role-group-name">${group.label}</span></div>
+        ${rows}
+      </div>`;
+    }).join('');
+  }
+
+  /* ── Render Background ── */
+  function renderBackground() { renderAliasSection('background-groups', buildBackgroundGroups()); }
+
+  /* ── Render Content ── */
+  function renderContent() { renderAliasSection('content-groups', TOKENS.content.groups); }
+
+  /* ── Render Border ── */
+  function renderBorder() { renderAliasSection('border-groups', TOKENS.border.groups); }
+
+  /* ── Token counts ── */
+  function getTokenCounts() {
+    const bgGroups = buildBackgroundGroups();
+    const counts = [
+      { id: 'typography-body',    name: 'Body',     count: TYPE_TOKENS.body.length,
+        dots: ['353839','7F8283','898C8E'] },
+      { id: 'typography-heading', name: 'Heading',  count: TYPE_TOKENS.heading.length,
+        dots: ['353839','7F8283','898C8E'] },
+      { id: 'typography-display', name: 'Display',  count: TYPE_TOKENS.display.length,
+        dots: ['353839','7F8283','898C8E'] },
+      { id: 'primitives',      name: 'Primitives',        count: 2 + TOKENS.primitives.palettes.length * 12,
+        dots: TOKENS.primitives.palettes.map(p => p[mode]['06']) },
+      { id: 'neutrals',        name: 'Neutrals',          count: Object.keys(TOKENS.neutrals.palettes[0].light).length,
+        dots: ['FFFFFF','D8D9DA','898C8E','626465','353839'] },
+      { id: 'colour-roles',    name: 'Colour Roles',      count: TOKENS.colourRoles.groups.reduce((a,g) => a + g.base.length + g.interactionStates.length, 0),
+        dots: TOKENS.colourRoles.groups.map(g => resolveRef(`light/${g.name}/${g.name}Base`)) },
+      { id: 'brand-semantics', name: 'Brand Semantics',   count: (TOKENS.brandSemantics.accentTokens.base.length + TOKENS.brandSemantics.accentTokens.interactionStates.length) * 2,
+        dots: Object.values(TOKENS.brandSemantics.brands).map(b => resolveRef(`hues/${b.accent}/light/09`)) },
+      { id: 'dataviz',         name: 'Data Viz',          count: TOKENS.dataViz.groups.length * 3,
+        dots: TOKENS.dataViz.groups.map(g => g[mode].base) },
+      { id: 'background',      name: 'Background',        count: bgGroups.reduce((a,g) => a + g.tokens.length, 0),
+        dots: ['F5F5F5','E0E1E2','CDCECF','BABBBC','898C8E'] },
+      { id: 'content',         name: 'Content',           count: TOKENS.content.groups.reduce((a,g) => a + g.tokens.length, 0),
+        dots: TOKENS.content.groups[0].tokens.map(t => resolveRef(t[mode])) },
+      { id: 'border',          name: 'Border',            count: TOKENS.border.groups.reduce((a,g) => a + g.tokens.length, 0),
+        dots: TOKENS.border.groups[1].tokens.slice(0,5).map(t => resolveRef(t[mode])) },
+    ];
+    return counts;
+  }
+
+  /* ── Render Overview ── */
+  function renderOverview() {
+    const el = document.getElementById('overview-content');
+    const counts = getTokenCounts();
+    const total = counts.reduce((a, c) => a + c.count, 0);
+
+    const typeCounts = counts.filter(c => c.id.startsWith('typography'));
+    const colorCounts = counts.filter(c => !c.id.startsWith('typography'));
+
+    const makeCard = c => {
+      let preview;
+      const textColor = `#${mode === 'dark' ? 'F2F5F7' : '353839'}`;
+
+      if (c.id === 'typography-body') {
+        // Show actual body token sizes: xlarge→xsmall, GrowwSans
+        const sizes = [
+          { size: 18, weight: 400, font: 'GrowwSans' },
+          { size: 16, weight: 400, font: 'GrowwSans' },
+          { size: 14, weight: 400, font: 'GrowwSans' },
+          { size: 12, weight: 400, font: 'GrowwSans' },
+          { size: 10, weight: 500, font: 'GrowwSans' },
+        ];
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:5px;">${
+          sizes.map(s => `<span style="font-family:'${s.font}',sans-serif;font-size:${s.size}px;font-weight:${s.weight};color:${textColor};line-height:1;">Aa</span>`).join('')
+        }</div>`;
+      } else if (c.id === 'typography-heading') {
+        // Show actual heading token sizes: large→eyebrow, Sohne
+        const sizes = [20, 18, 16, 14, 12, 10];
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:5px;">${
+          sizes.map(s => `<span style="font-family:'Sohne',sans-serif;font-size:${s}px;font-weight:500;color:${textColor};line-height:1;">${s === 10 ? 'AG' : 'Ag'}</span>`).join('')
+        }</div>`;
+      } else if (c.id === 'typography-display') {
+        // Show actual display token sizes: xlarge→small, Sohne
+        const sizes = [40, 32, 28, 24];
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:6px;">${
+          sizes.map(s => `<span style="font-family:'Sohne',sans-serif;font-size:${s}px;font-weight:500;color:${textColor};line-height:1;">Ag</span>`).join('')
+        }</div>`;
+      } else {
+        // Colour tokens: max 8 dots + "+N more" if applicable
+        const allDots = c.dots || [];
+        const shown = allDots.slice(0, 8);
+        const remaining = allDots.length - shown.length;
+        const dotHtml = shown.map(h => `<div class="overview-dot" style="background:#${h};"></div>`).join('');
+        const moreHtml = remaining > 0
+          ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:14px;align-self:center;">+${remaining}</span>`
+          : '';
+        preview = `<div class="overview-dots" style="align-items:center;">${dotHtml}${moreHtml}</div>`;
+      }
+
+      return `<div class="overview-card" onclick="jumpTo('${c.id}')">
+        <div class="overview-card-name">${c.name}</div>
+        <div class="overview-card-count">${c.count}</div>
+        ${preview}
+      </div>`;
+    };
+
+    el.innerHTML = `
+      <div class="overview-total">
+        <div class="overview-total-left">
+          <div class="overview-total-label">Total Tokens</div>
+          <div class="overview-total-count">${total}</div>
+        </div>
+      </div>
+      <div class="overview-grid overview-grid-type">${typeCounts.map(makeCard).join('')}</div>
+      <div class="overview-grid overview-grid-color" style="margin-top:32px;">${colorCounts.map(makeCard).join('')}</div>
+    `;
+  }
+
+  function jumpTo(sectionId) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    const nav = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+    if (nav) nav.classList.add('active');
+    const sec = document.getElementById(`section-${sectionId}`);
+    if (sec) { sec.classList.add('visible'); sec.scrollIntoView({ behavior: 'smooth' }); }
+  }
+
+  /* ── Typography token data ── */
+  const TYPE_TOKENS = {
+    body: [
+      { name:'body-xsmall',       size:10, lh:12, weight:500, font:'GrowwSans', usage:'Smallest body text' },
+      { name:'body-small',        size:12, lh:18, weight:400, font:'GrowwSans', usage:'Fine print, metadata, dense info' },
+      { name:'body-small-heavy',  size:12, lh:18, weight:500, font:'GrowwSans', usage:'Captions, helper text' },
+      { name:'body-base',         size:14, lh:20, weight:400, font:'GrowwSans', usage:'Default body text' },
+      { name:'body-base-heavy',   size:14, lh:20, weight:500, font:'GrowwSans', usage:'Key values, emphasis within content' },
+      { name:'body-large',        size:16, lh:24, weight:400, font:'GrowwSans', usage:'Intro lines, key descriptions' },
+      { name:'body-large-heavy',  size:16, lh:24, weight:500, font:'GrowwSans', usage:'Emphasized large body text' },
+      { name:'body-xlarge',       size:18, lh:28, weight:400, font:'GrowwSans', usage:'Standout body text — use sparingly' },
+      { name:'body-xlarge-heavy', size:18, lh:28, weight:500, font:'GrowwSans', usage:'Hero statements, key figures' },
+    ],
+    heading: [
+      { name:'heading-eyebrow',  size:10, lh:12, weight:500, font:'Sohne', letterSpacing:'0.2em', textTransform:'uppercase', usage:'Small headers in tight spaces, cards. Always all-caps.' },
+      { name:'heading-xxsmall',  size:12, lh:18, weight:500, font:'Sohne', usage:'' },
+      { name:'heading-xsmall',   size:14, lh:20, weight:500, font:'Sohne', usage:'Rarely used — when heading-base is too large' },
+      { name:'heading-small',    size:16, lh:24, weight:500, font:'Sohne', usage:'Rarely used — when heading-base is too large' },
+      { name:'heading-base',     size:18, lh:28, weight:500, font:'Sohne', usage:'Default for section, sheet, app bar headers' },
+      { name:'heading-large',    size:20, lh:32, weight:500, font:'Sohne', usage:'' },
+    ],
+    display: [
+      { name:'display-small',  size:24, lh:32, weight:500, font:'Sohne', usage:'Prominent titles needing strong attention' },
+      { name:'display-base',   size:28, lh:36, weight:500, font:'Sohne', usage:'Default display' },
+      { name:'display-large',  size:32, lh:40, weight:500, font:'Sohne', usage:'' },
+      { name:'display-xlarge', size:40, lh:48, weight:500, font:'Sohne', usage:'' },
+    ],
+  };
+
+  /* ── Render Typography ── */
+  function renderTypography() {
+    const SAMPLE = {
+      body:    'The quick brown fox jumps over the lazy dog',
+      heading: 'Heading text sample',
+      display: 'Display',
+    };
+
+    function renderRows(group, tokens) {
+      const fontLabel = group === 'body' ? 'Groww Sans' : 'Sohne';
+      return tokens.map((t, i) => {
+        const isEyebrow = t.name === 'heading-eyebrow';
+        const weightLabel = t.weight === 500 ? (group === 'body' ? 'Medium' : '500') : 'Regular';
+        return `
+          <div class="type-row" style="animation-delay:${i * 30}ms" onclick="copyText('${t.name}')">
+            <div class="type-row-header">
+              <div class="type-row-left">
+                <span class="type-row-name">${t.name}</span>
+                ${t.usage ? `<span class="type-row-usage">${t.usage}</span>` : ''}
+              </div>
+              <div class="type-meta">
+                <span class="type-meta-size">${t.size}/${t.lh}</span>
+                <span class="type-meta-detail">${weightLabel} · ${fontLabel}</span>
+              </div>
+            </div>
+            <div class="type-sample${isEyebrow ? ' eyebrow' : ''}" style="
+              font-family:'${t.font}',sans-serif;
+              font-size:${t.size}px;
+              line-height:${t.lh}px;
+              font-weight:${t.weight};
+              letter-spacing:${t.letterSpacing || '0'};
+              text-transform:${t.textTransform || 'none'};
+            ">${SAMPLE[group]}</div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('typography-body-content').innerHTML =
+      `<div class="type-group">${renderRows('body', TYPE_TOKENS.body)}</div>`;
+
+    document.getElementById('typography-heading-content').innerHTML =
+      `<div class="type-group">${renderRows('heading', TYPE_TOKENS.heading)}</div>`;
+
+    document.getElementById('typography-display-content').innerHTML =
+      `<div class="type-group">${renderRows('display', TYPE_TOKENS.display)}</div>`;
+  }
+
+  function render() {
+    renderStatic();
+    renderPalettes();
+    renderNeutrals();
+    renderColourRoles();
+    renderBrandSemantics();
+    renderDataViz();
+    renderBackground();
+    renderContent();
+    renderBorder();
+    renderOverview();
+    renderTypography();
+  }
+
+  /* ── Render Neutrals ── */
+  function renderNeutrals() {
+    const el = document.getElementById('neutrals-palette');
+    el.innerHTML = TOKENS.neutrals.palettes.map(p => {
+      const vals = p[mode];
+      const steps = Object.keys(vals).sort((a, b) => parseInt(a) - parseInt(b));
+      const swatches = steps.map(step => {
+        const hex = vals[step];
+        const tokenPath = `${p.path}/${mode}/${step}`;
+        return `
+          <div class="swatch-item" onclick="copyText('${tokenPath}')">
+            <div class="swatch" style="background:#${hex};"
+              onmouseenter="showTip(event,'${tokenPath}','${hex}')"
+              onmousemove="moveTip(event)"
+              onmouseleave="hideTip()">
+            </div>
+            <span class="swatch-step">${step}</span>
+            <span class="swatch-hex">${hex}</span>
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="color-group">
+          <div class="group-header">
+            <span class="group-name">${p.name}</span>
+            <span class="group-path">${p.path}/${mode}</span>
+          </div>
+          <div class="swatch-row">${swatches}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ── Sliding nav indicator ── */
+  const navIndicator = document.getElementById('navIndicator');
+
+  function updateIndicator(activeItem) {
+    if (!activeItem || !navIndicator) return;
+    navIndicator.style.opacity = '1';
+    navIndicator.style.height = activeItem.offsetHeight + 'px';
+    navIndicator.style.transform = `translateY(${activeItem.offsetTop}px)`;
+  }
+
+  /* ── Waterfall stagger (same mechanism as dropdown) ── */
+  function staggerIn(section) {
+    // Targets: structural blocks, not every leaf — keeps total count manageable
+    const targets = [
+      ...section.querySelectorAll('.section-heading, .section-desc, .overview-total'),
+      ...section.querySelectorAll('.overview-grid'),
+      ...section.querySelectorAll('.color-group, .static-chip'),
+      ...section.querySelectorAll('.role-group'),
+      ...section.querySelectorAll('.type-row'),
+      ...section.querySelectorAll('.dv-row:not(.dv-header)'),
+    ];
+
+    const STEP = 35;   // ms per item — matches dropdown feel
+    const CAP  = 18;   // items beyond this all share the last delay
+
+    // Reset any previous animation so re-navigating re-fires
+    targets.forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight;  // force reflow
+    });
+
+    requestAnimationFrame(() => {
+      targets.forEach((el, i) => {
+        const delay = Math.min(i, CAP) * STEP;
+        el.style.animation = `fadeUp 240ms cubic-bezier(0.23,1,0.32,1) ${delay}ms both`;
+      });
+    });
+  }
+
+  /* ── Navigation ── */
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      item.classList.add('active');
+      const section = document.getElementById(`section-${item.dataset.section}`);
+      section.classList.add('visible');
+      updateIndicator(item);
+      staggerIn(section);
+    });
+  });
+
+  /* ── Mode toggle ── */
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      document.documentElement.dataset.mode = mode;
+      render();
+    });
+  });
+
+  /* ── Brand dropdown ── */
+  const brandDropdown = document.getElementById('brandDropdown');
+  const brandMenu     = document.getElementById('brandMenu');
+  const brandLogoImg  = document.getElementById('brandLogoImg');
+  const brandTriggerName = document.getElementById('brandTriggerName');
+
+  document.getElementById('brandTrigger').addEventListener('click', (e) => {
+    e.stopPropagation();
+    brandDropdown.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.brand-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      brand = opt.dataset.value;
+      brandLogoImg.src = opt.dataset.logo;
+      brandLogoImg.alt = opt.dataset.name;
+      brandTriggerName.textContent = opt.dataset.name;
+      document.querySelectorAll('.brand-option').forEach(o => o.classList.toggle('active', o === opt));
+      brandDropdown.classList.remove('open');
+      render();
+    });
+  });
+
+  document.addEventListener('click', () => brandDropdown.classList.remove('open'));
+
+  // Set initial active state
+  document.querySelector('.brand-option[data-value="groww-invest"]').classList.add('active');
+
+  /* ── Init ── */
+  render();
+  // Set indicator to the active nav item after layout is ready
+  requestAnimationFrame(() => {
+    const active = document.querySelector('.nav-item.active');
+    if (active) {
+      navIndicator.style.transition = 'none';
+      updateIndicator(active);
+      requestAnimationFrame(() => {
+        navIndicator.style.transition = '';
+      });
+    }
+    // Fire initial stagger on the visible section
+    const initialSection = document.querySelector('.section.visible');
+    if (initialSection) staggerIn(initialSection);
+  });
+</script>
+</body>
+</html>
