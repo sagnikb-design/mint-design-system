@@ -1742,15 +1742,15 @@
           tokens.map(t => `<span style="font-family:'GrowwSans',sans-serif;font-size:${t.size}px;font-weight:${t.weight};color:${textColor};line-height:1;">Aa</span>`).join('')
         }</div>`;
       } else {
-        // Colour tokens: max 8 dots + "+N more" if applicable
+        // Colour tokens: up to 8 dots + "+(count-8) more" if count > 8
         const allDots = c.dots || [];
         const shown = allDots.slice(0, 8);
-        const remaining = allDots.length - shown.length;
+        const remaining = c.count > 8 ? c.count - 8 : 0;
         const dotHtml = shown.map(h => `<div class="overview-dot" style="background:#${h};"></div>`).join('');
         const moreHtml = remaining > 0
-          ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:14px;align-self:center;">+${remaining}</span>`
+          ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:1;align-self:center;white-space:nowrap;">+${remaining}</span>`
           : '';
-        preview = `<div class="overview-dots" style="align-items:center;">${dotHtml}${moreHtml}</div>`;
+        preview = `<div class="overview-dots" style="align-items:center;gap:4px;">${dotHtml}${moreHtml}</div>`;
       }
 
       return `<div class="overview-card" onclick="jumpTo('${c.id}')">
