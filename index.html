@@ -536,6 +536,7 @@
       text-transform: uppercase; letter-spacing: 0.2em;
       color: var(--text-muted);
     }
+    .dv-col-label.dv-offset { padding-left: 34px; } /* swatch 24px + gap 10px */
 
     .dv-name {
       font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
@@ -1564,7 +1565,7 @@
     // Header row
     const header = `<div class="dv-row dv-header">
       <div class="dv-col-label">Name</div>
-      ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
+      ${variants.map(v => `<div class="dv-col-label dv-offset">${v}</div>`).join('')}
     </div>`;
 
     const rows = TOKENS.dataViz.groups.map(g => {
@@ -1968,7 +1969,7 @@
 
     const header = `<div class="dv-row dv-header">
       <div class="dv-col-label">Name</div>
-      ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
+      ${variants.map(v => `<div class="dv-col-label dv-offset">${v}</div>`).join('')}
     </div>`;
 
     const rows = TOKENS.dataViz.groups.map(g => {
