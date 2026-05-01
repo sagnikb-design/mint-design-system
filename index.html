@@ -2101,13 +2101,38 @@
   document.querySelector('.brand-option[data-value="groww-invest"]').classList.add('active');
 
   /* ── Download MD ── */
+  const VERSION = 'v0.1';
+
+  const BRAND_META = {
+    'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
+    'groww-credit':   { name: 'Groww Credit',   slug: 'credit'   },
+    'groww-mf-prime': { name: 'Groww MF Prime', slug: 'mf-prime' },
+    'W':              { name: 'W',              slug: 'w'        },
+    '915':            { name: '915',            slug: '915'      },
+  };
+
   function downloadMd() {
+    const meta   = BRAND_META[brand] || BRAND_META['groww-invest'];
+    const today  = new Date().toISOString().split('T')[0];
+    const header = [
+      `# Mint Design System — ${meta.name}`,
+      ``,
+      `> **Brand:** ${meta.name}`,
+      `> **Version:** ${VERSION}`,
+      `> **Downloaded:** ${today}`,
+      ``,
+      `---`,
+      ``,
+    ].join('\n');
+
     fetch('design-system.md')
       .then(r => r.text())
       .then(text => {
+        const content = header + text;
+        const filename = `mint-ds-${meta.slug}-${VERSION}.md`;
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
-        a.download = 'mint-design-system.md';
+        a.href = URL.createObjectURL(new Blob([content], { type: 'text/markdown' }));
+        a.download = filename;
         a.click();
         URL.revokeObjectURL(a.href);
       })
