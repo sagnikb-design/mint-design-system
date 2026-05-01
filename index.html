@@ -515,7 +515,7 @@
 
     .dv-row {
       display: grid;
-      grid-template-columns: 130px repeat(3, 1fr);
+      grid-template-columns: 50% repeat(3, 1fr);
       align-items: center;
       padding: 8px 32px;
       border-bottom: 1px solid var(--border);
@@ -1553,7 +1553,7 @@
 
     // Header row
     const header = `<div class="dv-row dv-header">
-      <div class="dv-name"></div>
+      <div class="dv-col-label">Name</div>
       ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
     </div>`;
 
@@ -1943,7 +1943,7 @@
     const variants = ['emphasis', 'base', 'subtle'];
 
     const header = `<div class="dv-row dv-header">
-      <div class="dv-name"></div>
+      <div class="dv-col-label">Name</div>
       ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
     </div>`;
 
