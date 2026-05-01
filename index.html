@@ -611,6 +611,40 @@
       box-shadow: 0 4px 16px rgba(0,0,0,0.3);
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* ── Download button ── */
+    .dl-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: #04B488; color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
+      letter-spacing: 0; cursor: pointer;
+      transition: background 120ms ease, transform 100ms var(--ease-out), box-shadow 120ms ease;
+      white-space: nowrap;
+    }
+    .dl-btn:hover { background: #00A87D; }
+    .dl-btn:active { transform: scale(0.96); }
+
+    .dl-btn-desktop {
+      height: 32px; padding: 0 12px;
+    }
+
+    .dl-btn-mobile {
+      display: none;
+      position: fixed; bottom: 16px; left: 16px; right: 16px;
+      height: 48px; padding: 0 20px;
+      border-radius: 12px; font-size: 13px;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(4, 180, 136, 0.35);
+      z-index: 100;
+    }
+
+    @media (max-width: 768px) {
+      .dl-btn-desktop { display: none; }
+      .dl-btn-mobile  { display: flex; }
+      /* Add bottom padding to main so sticky btn doesn't overlap content */
+      .main { padding-bottom: 80px; }
+    }
+
     /* ── Mode dropdown (mobile only) ── */
     .mode-dropdown { position: relative; display: none; }
     .mode-dropdown-trigger {
@@ -793,8 +827,19 @@
         <line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/>
       </svg>
     </button>
+    <!-- Desktop download button -->
+    <button class="dl-btn dl-btn-desktop" id="dlBtnDesktop" onclick="downloadMd()">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
+      Download MD
+    </button>
   </div>
 </header>
+
+<!-- Mobile sticky download button -->
+<button class="dl-btn dl-btn-mobile" id="dlBtnMobile" onclick="downloadMd()">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
+  Download MD file
+</button>
 
 <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 <div class="layout">
@@ -2047,6 +2092,20 @@
 
   // Set initial active state
   document.querySelector('.brand-option[data-value="groww-invest"]').classList.add('active');
+
+  /* ── Download MD ── */
+  function downloadMd() {
+    fetch('design-system.md')
+      .then(r => r.text())
+      .then(text => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
+        a.download = 'mint-design-system.md';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      })
+      .catch(() => alert('Could not fetch design-system.md'));
+  }
 
   /* ── Init ── */
   render();
