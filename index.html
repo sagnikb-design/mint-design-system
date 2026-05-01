@@ -1797,7 +1797,7 @@
         // Colour tokens: up to 8 dots + "+(count-8) more" if count > 8
         const allDots = c.dots || [];
         const shown = allDots.slice(0, 8);
-        const remaining = c.count > 8 ? c.count - 8 : 0;
+        const remaining = c.count - shown.length;
         const dotHtml = shown.map(h => `<div class="overview-dot" style="background:#${h};"></div>`).join('');
         const moreHtml = remaining > 0
           ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:1;align-self:center;white-space:nowrap;">+${remaining}</span>`
