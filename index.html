@@ -1789,19 +1789,19 @@
       if (c.id === 'typography-display') {
         // All display sizes largest→smallest, Sohne, baseline aligned
         const tokens = [...TYPE_TOKENS.display].reverse();
-        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;">${
           tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-heading') {
         // All heading sizes largest→smallest, Sohne, baseline aligned
         const tokens = [...TYPE_TOKENS.heading].reverse();
-        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;">${
           tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;${t.textTransform ? 'text-transform:uppercase;letter-spacing:0.1em;' : ''}">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-body') {
         // All body sizes largest→smallest, GrowwSans, baseline aligned
         const tokens = [...TYPE_TOKENS.body].reverse();
-        preview = `<div class="overview-dots" style="align-items:flex-end;gap:4px;">${
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;">${
           tokens.map(t => `<span style="font-family:'GrowwSans',sans-serif;font-size:${t.size}px;font-weight:${t.weight};color:${textColor};line-height:1;">Aa</span>`).join('')
         }</div>`;
       } else {
