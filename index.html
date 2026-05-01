@@ -2225,6 +2225,59 @@
     '915':            { name: '915',            slug: '915'      },
   };
 
+  /* ── Generate brand-specific Section 4 for MD download ── */
+  function generateBrandSection4(brandKey) {
+    const cfg  = TOKENS.brandSemantics.brands[brandKey] || TOKENS.brandSemantics.brands['groww-invest'];
+    const meta = BRAND_META[brandKey] || BRAND_META['groww-invest'];
+    const accentHue = cfg.accent;
+    const secondaryHue = cfg.accentSecondary;
+
+    function tokenTable(prefix, hue, tokens, isInteraction) {
+      const rows = tokens.map(t => {
+        const step = t.step ? t.step : null;
+        const lightStep = t.lightStep || step;
+        const darkStep  = t.darkStep  || step;
+        return `| \`${t.name}\` | \`hues/${hue}/light/${lightStep}\` | \`hues/${hue}/dark/${darkStep}\` |`;
+      }).join('\n');
+      return rows;
+    }
+
+    const accentBase = tokenTable('accent', accentHue, TOKENS.brandSemantics.accentTokens.base);
+    const accentIS   = tokenTable('accent', accentHue, TOKENS.brandSemantics.accentTokens.interactionStates);
+    const secBase    = tokenTable('accentSecondary', secondaryHue, TOKENS.brandSemantics.accentSecondaryTokens.base);
+    const secIS      = tokenTable('accentSecondary', secondaryHue, TOKENS.brandSemantics.accentSecondaryTokens.interactionStates);
+
+    return `## 4. Brand Semantics — ${meta.name}
+
+| Brand | Accent hue | Accent Secondary hue |
+|-------|-----------|---------------------|
+| \`${brandKey}\` | \`hues/${accentHue}\` | \`hues/${secondaryHue}\` |
+
+### 4.1 Accent Tokens
+
+| Token | Light reference | Dark reference |
+|-------|----------------|----------------|
+${accentBase}
+
+**Interaction States**
+
+| Token | Light reference | Dark reference |
+|-------|----------------|----------------|
+${accentIS}
+
+### 4.2 Accent Secondary Tokens
+
+| Token | Light reference | Dark reference |
+|-------|----------------|----------------|
+${secBase}
+
+**Interaction States**
+
+| Token | Light reference | Dark reference |
+|-------|----------------|----------------|
+${secIS}`;
+  }
+
   function downloadMd() {
     const meta   = BRAND_META[brand] || BRAND_META['groww-invest'];
     const today  = new Date().toISOString().split('T')[0];
@@ -2242,7 +2295,10 @@
     fetch('design-system.md')
       .then(r => r.text())
       .then(text => {
-        const content = header + text;
+        // Replace the generic Section 4 with brand-specific one
+        const brandSection4 = generateBrandSection4(brand);
+        const filtered = text.replace(/^## 4\. Brand Semantics[\s\S]*?(?=^## 5\.)/m, brandSection4 + '\n\n---\n\n');
+        const content = header + filtered;
         const filename = `mint-ds-${meta.slug}-${VERSION}.md`;
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([content], { type: 'text/markdown' }));
