@@ -437,11 +437,12 @@
       padding: 14px 0;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      border-radius: 0;
-      transition: background 100ms ease, padding 100ms ease;
+      border-radius: 8px;
+      transition: background 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+      will-change: background;
     }
-    .type-row:hover { background: var(--surface-2); padding: 14px 12px; margin: 0 -12px; border-bottom-color: transparent; border-radius: 8px; }
-    .type-row:active { transform: scale(0.995); }
+    .type-row:hover { background: var(--surface-2); }
+    .type-row:active { transform: scale(0.995); transition: transform 100ms var(--ease-out); }
 
     .type-row-header {
       display: flex; align-items: baseline; justify-content: space-between;
@@ -2011,8 +2012,8 @@
       ...section.querySelectorAll('.dv-row:not(.dv-header)'),
     ];
 
-    const STEP = 35;   // ms per item — matches dropdown feel
-    const CAP  = 18;   // items beyond this all share the last delay
+    const STEP = 25;   // ms per item — lighter stagger for type rows
+    const CAP  = 12;   // cap earlier so long lists don't drag out
 
     // Reset any previous animation so re-navigating re-fires
     targets.forEach(el => {
@@ -2023,7 +2024,7 @@
     requestAnimationFrame(() => {
       targets.forEach((el, i) => {
         const delay = Math.min(i, CAP) * STEP;
-        el.style.animation = `fadeUp 240ms cubic-bezier(0.23,1,0.32,1) ${delay}ms both`;
+        el.style.animation = `fadeUp 200ms cubic-bezier(0.23,1,0.32,1) ${delay}ms both`;
       });
     });
   }
