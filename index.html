@@ -930,6 +930,9 @@
       <div id="primitives-static"></div>
       <div class="divider"></div>
       <div class="palette-grid" id="primitives-palette"></div>
+      <div class="divider" style="margin-top:32px;"></div>
+      <div class="primitives-dv-header" style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.2em;color:var(--text-muted);margin-bottom:16px;">Data Viz</div>
+      <div id="primitives-dataviz"></div>
     </div>
 
     <!-- Neutrals -->
@@ -1912,6 +1915,7 @@
   function render() {
     renderStatic();
     renderPalettes();
+    renderDataVizInPrimitives();
     renderNeutrals();
     renderColourRoles();
     renderBrandSemantics();
@@ -1923,7 +1927,45 @@
     renderTypography();
   }
 
-  /* ── Render Neutrals ── */
+  /* ── Render Data Viz in Primitives (chromatic hue order) ── */
+  function renderDataVizInPrimitives() {
+    const el = document.getElementById('primitives-dataviz');
+    if (!el) return;
+
+    // Chromatic hue spectrum order
+    const CHROMATIC_ORDER = [
+      'red', 'orange', 'brown', 'yellow', 'olive-green',
+      'mint-green', 'sky-blue', 'blue', 'lilac', 'magenta', 'grey'
+    ];
+
+    const variants = ['emphasis', 'base', 'subtle'];
+
+    el.innerHTML = CHROMATIC_ORDER.map(name => {
+      const g = TOKENS.dataViz.groups.find(x => x.name === name);
+      if (!g) return '';
+      const vals = g[mode];
+
+      const swatches = variants.map(v => {
+        const hex = vals[v];
+        const tokenName = `dataViz-${name}${v === 'base' ? '' : '-' + v}`;
+        return `<div class="swatch-item" onclick="copyText('${tokenName}')"
+          onmouseenter="showTip(event,'${tokenName}','${hex}')"
+          onmousemove="moveTip(event)" onmouseleave="hideTip()">
+          <div class="swatch" style="background:#${hex};"></div>
+          <span class="swatch-step">${v}</span>
+          <span class="swatch-hex">${hex}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="color-group">
+        <div class="group-header">
+          <span class="group-name">${name}</span>
+          <span class="group-path">dataViz-${name}</span>
+        </div>
+        <div class="swatch-row" style="max-width:260px;">${swatches}</div>
+      </div>`;
+    }).join('');
+  }
   function renderNeutrals() {
     const el = document.getElementById('neutrals-palette');
     el.innerHTML = TOKENS.neutrals.palettes.map(p => {
