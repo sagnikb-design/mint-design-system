@@ -1533,6 +1533,7 @@
   /* ── Render Data Viz ── */
   function renderDataViz() {
     const el = document.getElementById('dataviz-palette');
+    if (!el) return;
     const variants = ['emphasis', 'base', 'subtle'];
 
     // Chromatic hue spectrum order
