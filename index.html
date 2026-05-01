@@ -683,7 +683,7 @@
 
     .brand-coming-soon {
       font-family: 'Sohne', sans-serif; font-size: 9px; font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0;
+      text-transform: uppercase; letter-spacing: 0; line-height: 1;
       background: #F3F8E7; color: #697832;
       padding: 4px 4px; border-radius: 5px;
       white-space: nowrap; display: flex; align-items: center;
@@ -890,10 +890,7 @@
     </div>
     <div class="sidebar-group">
       <div class="sidebar-label">Data Viz Colors</div>
-      <div class="nav-item" data-section="dataviz-colors-background"><span class="nav-dot"></span>Background</div>
-      <div class="nav-item" data-section="dataviz-colors-content"><span class="nav-dot"></span>Content</div>
-      <div class="nav-item" data-section="dataviz-colors-contenton"><span class="nav-dot"></span>ContentOn</div>
-      <div class="nav-item" data-section="dataviz-colors-border"><span class="nav-dot"></span>Border</div>
+      <div class="nav-item" data-section="dataviz-colors"><span class="nav-dot"></span>All Tokens</div>
     </div>
   </nav>
 
@@ -1011,43 +1008,13 @@
     </div>
 
     <!-- Data Viz Colors — one shared container, navigated per sub-section -->
-    <div class="section" id="section-dataviz-colors-background">
+    <div class="section" id="section-dataviz-colors">
       <div class="section-layout">
         <div class="section-meta">
-          <h2 class="section-heading">Data Viz Background</h2>
-          <p class="section-desc">Background color tokens for data visualization surfaces. Each family has a base and subtle variant.</p>
+          <h2 class="section-heading">Data Viz Colors</h2>
+          <p class="section-desc">Semantic color tokens for data visualization. Covers background surfaces, content (text/icons), text on subtle surfaces (ContentOn), and borders — one entry per color family.</p>
         </div>
-        <div class="role-groups" id="dataviz-colors-background-groups"></div>
-      </div>
-    </div>
-
-    <div class="section" id="section-dataviz-colors-content">
-      <div class="section-layout">
-        <div class="section-meta">
-          <h2 class="section-heading">Data Viz Content</h2>
-          <p class="section-desc">Content color tokens for text and icons inside data visualization elements.</p>
-        </div>
-        <div class="role-groups" id="dataviz-colors-content-groups"></div>
-      </div>
-    </div>
-
-    <div class="section" id="section-dataviz-colors-contenton">
-      <div class="section-layout">
-        <div class="section-meta">
-          <h2 class="section-heading">Data Viz ContentOn</h2>
-          <p class="section-desc">Content tokens for text placed on top of subtle data viz background surfaces — uses the emphasis variant for contrast.</p>
-        </div>
-        <div class="role-groups" id="dataviz-colors-contenton-groups"></div>
-      </div>
-    </div>
-
-    <div class="section" id="section-dataviz-colors-border">
-      <div class="section-layout">
-        <div class="section-meta">
-          <h2 class="section-heading">Data Viz Border</h2>
-          <p class="section-desc">Border color tokens for data visualization elements such as chart lines and axes.</p>
-        </div>
-        <div class="role-groups" id="dataviz-colors-border-groups"></div>
+        <div class="role-groups" id="dataviz-colors-all-groups"></div>
       </div>
     </div>
 
@@ -1795,12 +1762,7 @@
 
   /* ── Render Data Viz Colors ── */
   function renderDataVizColors() {
-    const groups = buildDataVizColorGroups();
-    const map = { background: 'dataviz-colors-background-groups', content: 'dataviz-colors-content-groups', contentOn: 'dataviz-colors-contenton-groups', border: 'dataviz-colors-border-groups' };
-    groups.forEach(g => {
-      const el = document.getElementById(map[g.label]);
-      if (el) renderAliasSection(map[g.label], [g]);
-    });
+    renderAliasSection('dataviz-colors-all-groups', buildDataVizColorGroups());
   }
 
   /* ── Render Content ── */
