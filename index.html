@@ -1545,17 +1545,25 @@
     const el = document.getElementById('dataviz-palette');
     const variants = ['emphasis', 'base', 'subtle'];
 
+    // Chromatic hue spectrum order
+    const CHROMATIC_ORDER = [
+      'red', 'orange', 'brown', 'yellow', 'olive-green',
+      'mint-green', 'sky-blue', 'blue', 'lilac', 'magenta', 'grey'
+    ];
+
     // Header row
     const header = `<div class="dv-row dv-header">
       <div class="dv-name"></div>
       ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
     </div>`;
 
-    const rows = TOKENS.dataViz.groups.map(g => {
+    const rows = CHROMATIC_ORDER.map(name => {
+      const g = TOKENS.dataViz.groups.find(x => x.name === name);
+      if (!g) return '';
       const vals = g[mode];
       const circles = variants.map(v => {
         const hex = vals[v];
-        const tokenName = `dataViz-${g.name}${v === 'base' ? '' : '-' + v}`;
+        const tokenName = `dataViz-${name}${v === 'base' ? '' : '-' + v}`;
         return `<div class="dv-cell"
           onmouseenter="showTip(event,'${tokenName}','${hex}')"
           onmousemove="moveTip(event)"
@@ -1566,7 +1574,7 @@
         </div>`;
       }).join('');
 
-      return `<div class="dv-row">${circles.length ? `<div class="dv-name">${g.name}</div>${circles}` : ''}</div>`;
+      return `<div class="dv-row">${circles.length ? `<div class="dv-name">${name}</div>${circles}` : ''}</div>`;
     }).join('');
 
     el.innerHTML = `<div class="dv-table">${header}${rows}</div>`;
