@@ -611,6 +611,40 @@
       box-shadow: 0 4px 16px rgba(0,0,0,0.3);
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* ── Mode dropdown (mobile only) ── */
+    .mode-dropdown { position: relative; display: none; }
+    .mode-dropdown-trigger {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-primary); border-radius: 8px;
+      padding: 5px 9px;
+      font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: border-color 120ms ease, transform 100ms var(--ease-out);
+    }
+    .mode-dropdown-trigger:active { transform: scale(0.96); }
+    .mode-dropdown-trigger svg { color: var(--text-muted); flex-shrink: 0; transition: transform 200ms var(--ease-out); }
+    .mode-dropdown.open .mode-dropdown-trigger svg { transform: rotate(180deg); }
+    .mode-dropdown-menu {
+      position: absolute; top: calc(100% + 6px); right: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; min-width: 100px;
+      z-index: 200; box-shadow: 0 8px 24px var(--shadow);
+      pointer-events: none; opacity: 0;
+      transform: scale(0.95) translateY(-4px); transform-origin: top right;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .mode-dropdown.open .mode-dropdown-menu { pointer-events: auto; opacity: 1; transform: scale(1) translateY(0); }
+    .mode-dropdown-option {
+      padding: 7px 12px; border-radius: 7px; cursor: pointer;
+      font-family: 'Sohne', sans-serif; font-size: 11px; font-weight: 500;
+      color: var(--text-secondary); letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 100ms ease, color 100ms ease;
+    }
+    .mode-dropdown-option:hover { background: var(--surface-2); color: var(--text-primary); }
+    .mode-dropdown-option.active { color: var(--text-accent); }
+
     /* ── Hamburger ── */
     .hamburger {
       display: none; align-items: center; justify-content: center;
@@ -634,8 +668,12 @@
     /* ── Mobile breakpoint ── */
     @media (max-width: 768px) {
       .hamburger { display: flex; }
+      .mode-dropdown { display: block; }
+      .mode-toggle { display: none; }
       .sidebar-backdrop { display: block; pointer-events: none; }
       .sidebar-backdrop.open { pointer-events: auto; }
+      .brand-trigger-name { font-size: 11px; }
+      .brand-trigger { padding: 5px 8px 5px 6px; gap: 5px; }
 
       /* Sidebar slides in from left */
       .sidebar {
@@ -716,15 +754,26 @@
 
 <header class="header">
   <div class="header-left">
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/>
-      </svg>
-    </button>
     <img src="logos/groww_invest.png" alt="Groww" style="width:24px;height:24px;border-radius:6px;object-fit:contain;">
     <span class="logo">Design System</span>
   </div>
   <div class="header-right">
+    <!-- Mode dropdown (mobile only) -->
+    <div class="mode-dropdown" id="modeDropdown">
+      <button class="mode-dropdown-trigger" id="modeDropdownTrigger">
+        <span id="modeDropdownLabel">Light</span>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="mode-dropdown-menu" id="modeDropdownMenu">
+        <div class="mode-dropdown-option active" data-mode="light">Light</div>
+        <div class="mode-dropdown-option" data-mode="dark">Dark</div>
+      </div>
+    </div>
+    <!-- Mode pill (desktop only) -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="light">Light</button>
+      <button class="mode-btn" data-mode="dark">Dark</button>
+    </div>
     <div class="brand-dropdown" id="brandDropdown">
       <button class="brand-trigger" id="brandTrigger">
         <img class="brand-logo-img" id="brandLogoImg" src="logos/groww_invest.png" alt="Invest">
@@ -739,10 +788,11 @@
         <div class="brand-option" data-value="915"            data-logo="logos/915.png"           data-name="915">    <img src="logos/915.png"           alt=""> <span>915</span>          <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
       </div>
     </div>
-    <div class="mode-toggle">
-      <button class="mode-btn active" data-mode="light">Light</button>
-      <button class="mode-btn" data-mode="dark">Dark</button>
-    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/>
+      </svg>
+    </button>
   </div>
 </header>
 
@@ -1674,22 +1724,22 @@
       const mutedColor = `#${mode === 'dark' ? '696E70' : '898C8E'}`;
 
       if (c.id === 'typography-display') {
-        // All 4 display sizes — Sohne, baseline aligned
-        const tokens = TYPE_TOKENS.display;
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;flex-wrap:nowrap;overflow:hidden;">${
-          tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;flex-shrink:0;">Ag</span>`).join('')
+        // All display sizes largest→smallest, Sohne, baseline aligned
+        const tokens = [...TYPE_TOKENS.display].reverse();
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:6px;overflow:visible;">${
+          tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-heading') {
-        // All 6 heading sizes — Sohne, baseline aligned
-        const tokens = TYPE_TOKENS.heading;
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;flex-wrap:nowrap;overflow:hidden;">${
-          tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;flex-shrink:0;${t.textTransform ? 'text-transform:uppercase;letter-spacing:0.15em;' : ''}">Ag</span>`).join('')
+        // All heading sizes largest→smallest, Sohne, baseline aligned
+        const tokens = [...TYPE_TOKENS.heading].reverse();
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:5px;overflow:visible;">${
+          tokens.map(t => `<span style="font-family:'Sohne',sans-serif;font-size:${t.size}px;font-weight:500;color:${textColor};line-height:1;${t.textTransform ? 'text-transform:uppercase;letter-spacing:0.1em;' : ''}">Ag</span>`).join('')
         }</div>`;
       } else if (c.id === 'typography-body') {
-        // Unique body sizes — GrowwSans, baseline aligned
-        const tokens = TYPE_TOKENS.body;
-        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;flex-wrap:nowrap;overflow:hidden;">${
-          tokens.map(t => `<span style="font-family:'GrowwSans',sans-serif;font-size:${t.size}px;font-weight:${t.weight};color:${textColor};line-height:1;flex-shrink:0;">Aa</span>`).join('')
+        // All body sizes largest→smallest, GrowwSans, baseline aligned
+        const tokens = [...TYPE_TOKENS.body].reverse();
+        preview = `<div class="overview-dots" style="align-items:baseline;gap:4px;overflow:visible;">${
+          tokens.map(t => `<span style="font-family:'GrowwSans',sans-serif;font-size:${t.size}px;font-weight:${t.weight};color:${textColor};line-height:1;">Aa</span>`).join('')
         }</div>`;
       } else {
         // Colour tokens: max 8 dots + "+N more" if applicable
@@ -1906,16 +1956,43 @@
     });
   });
 
-  /* ── Mode toggle ── */
+  /* ── Mode toggle (desktop pill) ── */
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      mode = btn.dataset.mode;
-      document.documentElement.dataset.mode = mode;
-      render();
+      setMode(btn.dataset.mode);
     });
   });
+
+  /* ── Mode dropdown (mobile) ── */
+  const modeDropdown        = document.getElementById('modeDropdown');
+  const modeDropdownTrigger = document.getElementById('modeDropdownTrigger');
+  const modeDropdownLabel   = document.getElementById('modeDropdownLabel');
+  const modeDropdownMenu    = document.getElementById('modeDropdownMenu');
+
+  modeDropdownTrigger.addEventListener('click', e => {
+    e.stopPropagation();
+    modeDropdown.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.mode-dropdown-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      setMode(opt.dataset.mode);
+      modeDropdown.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('click', () => modeDropdown.classList.remove('open'));
+
+  function setMode(m) {
+    mode = m;
+    document.documentElement.dataset.mode = m;
+    // Sync pill
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    // Sync dropdown
+    modeDropdownLabel.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+    document.querySelectorAll('.mode-dropdown-option').forEach(o => o.classList.toggle('active', o.dataset.mode === m));
+    render();
+  }
 
   /* ── Hamburger / sidebar toggle ── */
   const hamburger = document.getElementById('hamburger');
