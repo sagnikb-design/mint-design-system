@@ -2123,6 +2123,10 @@
       brandTriggerName.textContent = opt.dataset.name;
       document.querySelectorAll('.brand-option').forEach(o => o.classList.toggle('active', o === opt));
       brandDropdown.classList.remove('open');
+
+      // W brand always switches to dark mode
+      if (brand === 'W') setMode('dark');
+
       render();
     });
   });
