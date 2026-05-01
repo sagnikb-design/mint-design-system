@@ -1227,16 +1227,16 @@
 
     dataViz: {
       groups: [
-        { name: 'lilac',       light: { emphasis: '5D5C9C', base: '7A7AC6', subtle: 'F5F5FD' }, dark: { emphasis: 'ADB0EF', base: '7A7AC6', subtle: '202137' } },
-        { name: 'blue',        light: { emphasis: '4452D6', base: '5669FF', subtle: 'F2F8FF' }, dark: { emphasis: '99B0FF', base: '5669FF', subtle: '161C41' } },
-        { name: 'sky-blue',    light: { emphasis: '1879AF', base: '4DA4DD', subtle: 'ECF7FF' }, dark: { emphasis: '75C0F4', base: '4DA4DD', subtle: '102230' } },
-        { name: 'mint-green',  light: { emphasis: '00825C', base: '04B488', subtle: 'E9FAF3' }, dark: { emphasis: '46D5A7', base: '04B488', subtle: '0E261D' } },
-        { name: 'olive-green', light: { emphasis: '697832', base: 'A1B55C', subtle: 'F3F8E7' }, dark: { emphasis: 'AEC269', base: 'A1B55C', subtle: '1E2117' } },
-        { name: 'yellow',      light: { emphasis: '947400', base: 'FCCE00', subtle: 'FFF8D4' }, dark: { emphasis: 'FFD111', base: 'FCCE00', subtle: '241E0B' } },
-        { name: 'orange',      light: { emphasis: 'B26300', base: 'F59817', subtle: 'FFF2DE' }, dark: { emphasis: 'FFA52F', base: 'F59817', subtle: '291A0C' } },
         { name: 'red',         light: { emphasis: 'D93C17', base: 'FF5E3B', subtle: 'FFEEE9' }, dark: { emphasis: 'FF9479', base: 'FF5E3B', subtle: '2D1711' } },
-        { name: 'magenta',     light: { emphasis: 'C03370', base: 'C73A75', subtle: 'FEF1F4' }, dark: { emphasis: 'FF8AB7', base: 'C73A75', subtle: '31111D' } },
+        { name: 'orange',      light: { emphasis: 'B26300', base: 'F59817', subtle: 'FFF2DE' }, dark: { emphasis: 'FFA52F', base: 'F59817', subtle: '291A0C' } },
         { name: 'brown',       light: { emphasis: '885854', base: '9D615C', subtle: 'FCF2F1' }, dark: { emphasis: 'E9A7A1', base: '9D615C', subtle: '271A18' } },
+        { name: 'yellow',      light: { emphasis: '947400', base: 'FCCE00', subtle: 'FFF8D4' }, dark: { emphasis: 'FFD111', base: 'FCCE00', subtle: '241E0B' } },
+        { name: 'olive-green', light: { emphasis: '697832', base: 'A1B55C', subtle: 'F3F8E7' }, dark: { emphasis: 'AEC269', base: 'A1B55C', subtle: '1E2117' } },
+        { name: 'mint-green',  light: { emphasis: '00825C', base: '04B488', subtle: 'E9FAF3' }, dark: { emphasis: '46D5A7', base: '04B488', subtle: '0E261D' } },
+        { name: 'sky-blue',    light: { emphasis: '1879AF', base: '4DA4DD', subtle: 'ECF7FF' }, dark: { emphasis: '75C0F4', base: '4DA4DD', subtle: '102230' } },
+        { name: 'blue',        light: { emphasis: '4452D6', base: '5669FF', subtle: 'F2F8FF' }, dark: { emphasis: '99B0FF', base: '5669FF', subtle: '161C41' } },
+        { name: 'lilac',       light: { emphasis: '5D5C9C', base: '7A7AC6', subtle: 'F5F5FD' }, dark: { emphasis: 'ADB0EF', base: '7A7AC6', subtle: '202137' } },
+        { name: 'magenta',     light: { emphasis: 'C03370', base: 'C73A75', subtle: 'FEF1F4' }, dark: { emphasis: 'FF8AB7', base: 'C73A75', subtle: '31111D' } },
         { name: 'grey',        light: { emphasis: '586679', base: '808FA3', subtle: 'F2F5F9' }, dark: { emphasis: 'A6B7CA', base: '808FA3', subtle: '1C1F24' } },
       ],
     },
@@ -1557,10 +1557,9 @@
       ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
     </div>`;
 
-    const rows = CHROMATIC_ORDER.map(name => {
-      const g = TOKENS.dataViz.groups.find(x => x.name === name);
-      if (!g) return '';
+    const rows = TOKENS.dataViz.groups.map(g => {
       const vals = g[mode];
+      const name = g.name;
       const circles = variants.map(v => {
         const hex = vals[v];
         const tokenName = `dataViz-${name}${v === 'base' ? '' : '-' + v}`;
@@ -1949,10 +1948,9 @@
 
     const variants = ['emphasis', 'base', 'subtle'];
 
-    el.innerHTML = CHROMATIC_ORDER.map(name => {
-      const g = TOKENS.dataViz.groups.find(x => x.name === name);
-      if (!g) return '';
+    el.innerHTML = TOKENS.dataViz.groups.map(g => {
       const vals = g[mode];
+      const name = g.name;
 
       const swatches = variants.map(v => {
         const hex = vals[v];
