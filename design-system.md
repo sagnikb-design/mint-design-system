@@ -568,159 +568,57 @@ Use-case tokens for borders, dividers, and outlines.
 
 ## 9. Typography
 
-### 9.1 Type System Overview
+Token definitions for the Mint type system. Usage rules, hierarchy guidelines, and platform implementation code live in [`typography-rules.md`](./typography-rules.md) — each product team can fork that file and define their own conventions.
 
-The type system uses two typefaces with strict, non-negotiable rules:
+### 9.1 Typefaces
 
-| Typeface | File | Usage | Weights allowed |
-|----------|------|-------|----------------|
-| **Sohne** | `Sohne-Kraftig.otf` | Headings, Display, numeric values | **500 only** — never use any other weight |
-| **Groww Sans** | `GrowwSans-Regular.otf` / `GrowwSans-Medium.otf` | All body text | 400 (Regular) · 500 (Medium) |
-
-> **Rule:** Never use Sohne at any weight other than 500. Never use Sohne for body/paragraph text.
+| Typeface | File | Role | Weights |
+|----------|------|------|---------|
+| **Sohne** | `Sohne-Kraftig.otf` | Headings · Display · numeric values | 500 only |
+| **Groww Sans** | `GrowwSans-Regular.otf` / `GrowwSans-Medium.otf` | Body text | 400 · 500 |
 
 ---
 
-### 9.2 Typography Rules & Guidelines
+### 9.2 Body Tokens
 
-**Hierarchy**
-- Use `display-*` tokens for hero titles, large numerals, and prominent single values — one display token per screen maximum.
-- Use `heading-base` by default for all section headers, sheet titles, and app bar labels.
-- Use `heading-small` or `heading-xsmall` only when `heading-base` is too large for the space or repeats frequently.
-- Use `heading-eyebrow` for secondary labels in cards where the main content (value or heading) is more important than the label. Always pair with a `heading-large` or larger nearby.
-- Use `body-base` (400) as the default for all reading text. Switch to `body-base-heavy` (500) to emphasise key values inline.
-- Use `body-small` for fine print, metadata, helper text. Use `body-xsmall` very sparingly — only where space is critically constrained.
+Font: **Groww Sans** · Default color: `contentPrimary`
 
-**Letter spacing**
-- **0** for all tokens except `heading-eyebrow`, which uses **0.2em** (2sp on Android).
-- Never add custom letter-spacing on top of any other token.
-
-**All-caps**
-- `heading-eyebrow` is **always rendered in all-caps** (`text-transform: uppercase`). This is part of the token definition, not an optional style.
-- No other token is ever all-caps.
-
-**Line height**
-- Never override the line height defined in a token. The size/line-height pairs are designed to maintain consistent vertical rhythm.
-
-**Color**
-- Default text color for all type tokens is `contentPrimary`.
-- Use `contentSecondary` for supporting text (subtitles, captions).
-- Use `contentTertiary` for eyebrow headers and de-emphasised labels — sparingly.
-- Use `contentAccent` for brand-colored text only (never for body copy).
+| Token | Size | Line Height | Weight |
+|-------|------|-------------|--------|
+| `body-xsmall` | 10px | 12px | 500 (Medium) |
+| `body-small` | 12px | 18px | 400 (Regular) |
+| `body-small-heavy` | 12px | 18px | 500 (Medium) |
+| `body-base` | 14px | 20px | 400 (Regular) |
+| `body-base-heavy` | 14px | 20px | 500 (Medium) |
+| `body-large` | 16px | 24px | 400 (Regular) |
+| `body-large-heavy` | 16px | 24px | 500 (Medium) |
+| `body-xlarge` | 18px | 28px | 400 (Regular) |
+| `body-xlarge-heavy` | 18px | 28px | 500 (Medium) |
 
 ---
 
-### 9.3 Body Tokens
+### 9.3 Heading Tokens
 
-Font: **Groww Sans** · Color: `contentPrimary`
+Font: **Sohne 500** · Default color: `contentPrimary`
 
-| Token | Size | Line Height | Weight | Usage |
-|-------|------|-------------|--------|-------|
-| `body-xsmall` | 10px | 12px | 500 (Medium) | Smallest body text — use sparingly, space-constrained only |
-| `body-small` | 12px | 18px | 400 (Regular) | Fine print, metadata, dense supporting info |
-| `body-small-heavy` | 12px | 18px | 500 (Medium) | Captions, helper text, secondary emphasis at small size |
-| `body-base` | 14px | 20px | 400 (Regular) | **Default** — use for all standard reading text |
-| `body-base-heavy` | 14px | 20px | 500 (Medium) | Key values, important lines, inline emphasis |
-| `body-large` | 16px | 24px | 400 (Regular) | Intro lines, key descriptions, slightly prominent body |
-| `body-large-heavy` | 16px | 24px | 500 (Medium) | Emphasized large body text |
-| `body-xlarge` | 18px | 28px | 400 (Regular) | Standout body text — use sparingly |
-| `body-xlarge-heavy` | 18px | 28px | 500 (Medium) | Hero statements, key figures, strong emphasis |
+| Token | Size | Line Height | Letter Spacing |
+|-------|------|-------------|----------------|
+| `heading-eyebrow` | 10px | 12px | 0.2em · always all-caps |
+| `heading-xxsmall` | 12px | 18px | 0 |
+| `heading-xsmall` | 14px | 20px | 0 |
+| `heading-small` | 16px | 24px | 0 |
+| `heading-base` | 18px | 28px | 0 |
+| `heading-large` | 20px | 32px | 0 |
 
 ---
 
-### 9.4 Heading Tokens
+### 9.4 Display Tokens
 
-Font: **Sohne 500 only** · Color: `contentPrimary` · Letter spacing: 0 (except eyebrow)
+Font: **Sohne 500** · Default color: `contentPrimary` · Letter spacing: 0
 
-| Token | Size | Line Height | Letter Spacing | Usage |
-|-------|------|-------------|----------------|-------|
-| `heading-eyebrow` | 10px | 12px | **0.2em · always all-caps** | Small headers in tight spaces, cards. Use when content is more important than the label. |
-| `heading-xxsmall` | 12px | 18px | 0 | — |
-| `heading-xsmall` | 14px | 20px | 0 | Rarely used — when `heading-base` is too large or repeats often |
-| `heading-small` | 16px | 24px | 0 | Rarely used — when `heading-base` is too large or repeats often |
-| `heading-base` | 18px | 28px | 0 | **Default** — all section headers, sheet titles, app bar labels |
-| `heading-large` | 20px | 32px | 0 | Large section headers, prominent titles within a screen |
-
----
-
-### 9.5 Display Tokens
-
-Font: **Sohne 500 only** · Color: `contentPrimary` · Letter spacing: 0
-
-| Token | Size | Line Height | Usage |
-|-------|------|-------------|-------|
-| `display-small` | 24px | 32px | Prominent titles that need strong attention |
-| `display-base` | 28px | 36px | **Default display** — use when a display token is needed |
-| `display-large` | 32px | 40px | Large display value |
-| `display-xlarge` | 40px | 48px | Hero statements, key financial figures — one per screen max |
-
----
-
-### 9.6 Token → Code Reference
-
-**Android (Compose / XML)**
-```kotlin
-// Example: heading-base
-style = TextStyle(
-    fontSize = 18.sp,
-    lineHeight = 28.sp,
-    fontFamily = FontFamily(Font(R.font.sohne)),
-    fontWeight = FontWeight(500),
-    color = Variables.contentContentPrimary,
-)
-
-// Example: body-base
-style = TextStyle(
-    fontSize = 14.sp,
-    lineHeight = 20.sp,
-    fontFamily = FontFamily(Font(R.font.groww_sans_variable)),
-    fontWeight = FontWeight(400),
-    color = Variables.contentContentPrimary,
-)
-
-// Example: heading-eyebrow (note: letterSpacing + all-caps)
-style = TextStyle(
-    fontSize = 10.sp,
-    lineHeight = 12.sp,
-    fontFamily = FontFamily(Font(R.font.sohne)),
-    fontWeight = FontWeight(500),
-    letterSpacing = 2.sp,
-    color = Variables.contentContentPrimary,
-)
-// + apply TextDecoration / toUpperCase() in the composable
-```
-
-**Web (CSS)**
-```css
-/* heading-base */
-font-family: 'Sohne', sans-serif;
-font-size: 18px;
-line-height: 28px;
-font-weight: 500;
-letter-spacing: 0;
-
-/* body-base */
-font-family: 'GrowwSans', sans-serif;
-font-size: 14px;
-line-height: 20px;
-font-weight: 400;
-letter-spacing: 0;
-
-/* heading-eyebrow */
-font-family: 'Sohne', sans-serif;
-font-size: 10px;
-line-height: 12px;
-font-weight: 500;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-```
-
-**iOS (Swift / UIKit)**
-```swift
-// heading-base
-let headingBase = UIFont(name: "Sohne-Kraftig", size: 18)
-// line height: 28px → via NSParagraphStyle.minimumLineHeight = 28
-
-// body-base
-let bodyBase = UIFont(name: "GrowwSans-Regular", size: 14)
-```
+| Token | Size | Line Height |
+|-------|------|-------------|
+| `display-small` | 24px | 32px |
+| `display-base` | 28px | 36px |
+| `display-large` | 32px | 40px |
+| `display-xlarge` | 40px | 48px |
