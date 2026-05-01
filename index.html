@@ -682,13 +682,12 @@
     .brand-coming-soon {
       font-family: 'Sohne', sans-serif; font-size: 9px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.1em;
-      background: #F5F5FD; color: #5D5C9C;
-      padding: 3px 7px; border-radius: 5px;
+      background: #F3F8E7; color: #697832; /* dataViz-olive-green-subtle / emphasis */
+      padding: 3px 6px 3px 7px; border-radius: 5px; /* right -1px to offset letter-spacing trailing space */
       white-space: nowrap; display: flex; align-items: center;
     }
-    /* Dark mode data viz tag */
     :root[data-mode="dark"] .brand-coming-soon {
-      background: #202137; color: #ADB0EF;
+      background: #1E2117; color: #AEC269; /* dataViz-olive-green-subtle / emphasis dark */
     }
 
     /* Touch copy fix: prevent 300ms delay on mobile */
