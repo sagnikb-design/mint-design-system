@@ -165,7 +165,7 @@
       transition: color 120ms ease, background 100ms ease;
       user-select: none;
     }
-    .nav-item:hover { color: var(--text-primary); background: var(--nav-hover-bg); }
+    .nav-item:hover { color: var(--text-primary); background: var(--nav-hover-bg); margin-right: 8px; border-radius: 0 6px 6px 0; }
     .nav-item.active { color: var(--nav-active-color); background: transparent; }
     .nav-item.active:hover { background: transparent; }
 
@@ -682,9 +682,9 @@
     .brand-coming-soon {
       font-family: 'Sohne', sans-serif; font-size: 9px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.1em;
-      background: #F5F5FD; color: #5D5C9C; /* dataViz-lilac-subtle / dataViz-lilac-emphasis */
-      padding: 2px 6px; border-radius: 4px; margin-left: auto;
-      white-space: nowrap;
+      background: #F5F5FD; color: #5D5C9C;
+      padding: 3px 7px; border-radius: 5px; margin-right: 4px;
+      white-space: nowrap; display: flex; align-items: center;
     }
     /* Dark mode data viz tag */
     :root[data-mode="dark"] .brand-coming-soon {
