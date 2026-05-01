@@ -1940,38 +1940,31 @@
     const el = document.getElementById('primitives-dataviz');
     if (!el) return;
 
-    // Chromatic hue spectrum order
-    const CHROMATIC_ORDER = [
-      'red', 'orange', 'brown', 'yellow', 'olive-green',
-      'mint-green', 'sky-blue', 'blue', 'lilac', 'magenta', 'grey'
-    ];
-
     const variants = ['emphasis', 'base', 'subtle'];
 
-    el.innerHTML = TOKENS.dataViz.groups.map(g => {
+    const header = `<div class="dv-row dv-header">
+      <div class="dv-name"></div>
+      ${variants.map(v => `<div class="dv-col-label">${v}</div>`).join('')}
+    </div>`;
+
+    const rows = TOKENS.dataViz.groups.map(g => {
       const vals = g[mode];
       const name = g.name;
-
-      const swatches = variants.map(v => {
+      const circles = variants.map(v => {
         const hex = vals[v];
         const tokenName = `dataViz-${name}${v === 'base' ? '' : '-' + v}`;
-        return `<div class="swatch-item" onclick="copyText('${tokenName}')"
+        return `<div class="dv-cell"
           onmouseenter="showTip(event,'${tokenName}','${hex}')"
-          onmousemove="moveTip(event)" onmouseleave="hideTip()">
-          <div class="swatch" style="background:#${hex};"></div>
-          <span class="swatch-step">${v}</span>
-          <span class="swatch-hex">${hex}</span>
+          onmousemove="moveTip(event)" onmouseleave="hideTip()"
+          onclick="copyText('${tokenName}')">
+          <div class="dv-swatch" style="background:#${hex};"></div>
+          <span class="dv-hex">${hex}</span>
         </div>`;
       }).join('');
-
-      return `<div class="color-group">
-        <div class="group-header">
-          <span class="group-name">${name}</span>
-          <span class="group-path">dataViz-${name}</span>
-        </div>
-        <div class="swatch-row" style="max-width:260px;">${swatches}</div>
-      </div>`;
+      return `<div class="dv-row"><div class="dv-name">${name}</div>${circles}</div>`;
     }).join('');
+
+    el.innerHTML = `<div class="dv-table">${header}${rows}</div>`;
   }
   function renderNeutrals() {
     const el = document.getElementById('neutrals-palette');
