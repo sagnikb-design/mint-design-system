@@ -436,10 +436,12 @@
     }
 
     /* ── Typography rows ── */
-    .type-group { margin-bottom: 32px; }
+    .type-group { margin-bottom: 0; }
+    .type-group { margin-bottom: 0; }
+    .type-group .type-row:last-child { border-bottom: none; }
 
     .type-row {
-      padding: 16px 0;
+      padding: 16px 32px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: opacity 120ms ease;
@@ -1958,13 +1960,13 @@
     }
 
     document.getElementById('typography-body-content').innerHTML =
-      `<div class="type-group">${renderRows('body', TYPE_TOKENS.body)}</div>`;
+      `<div class="role-group"><div class="type-group">${renderRows('body', TYPE_TOKENS.body)}</div></div>`;
 
     document.getElementById('typography-heading-content').innerHTML =
-      `<div class="type-group">${renderRows('heading', TYPE_TOKENS.heading)}</div>`;
+      `<div class="role-group"><div class="type-group">${renderRows('heading', TYPE_TOKENS.heading)}</div></div>`;
 
     document.getElementById('typography-display-content').innerHTML =
-      `<div class="type-group">${renderRows('display', TYPE_TOKENS.display)}</div>`;
+      `<div class="role-group"><div class="type-group">${renderRows('display', TYPE_TOKENS.display)}</div></div>`;
   }
 
   function render() {
@@ -2195,7 +2197,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T11:42';
+  const LAST_UPDATED = '2026-05-02T14:11';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
