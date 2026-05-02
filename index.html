@@ -32,7 +32,7 @@
        Dark:   backgroundPrimary=dark/1, SurfaceZ1=dark/2, SurfaceZ2=dark/3
                borderPrimary=dark/4, contentPrimary=dark/12, Secondary=10, Tertiary=9
     ── */
-    :root[data-mode="dark"] {
+    :root[data-mode="light"] {
       --bg:            #F7F7F7; /* backgroundSecondary — page canvas */
       --bg-header:     #FFFFFF; /* backgroundSurfaceZ1 */
       --surface:       #FFFFFF; /* backgroundSurfaceZ1 */
@@ -48,6 +48,7 @@
       --nav-active-bg:      #E9FAF3; /* backgroundAccentSubtle = hues/green/light/02 */
       --nav-active-hover-bg:#E0F8EE; /* backgroundAccentSubtleHover = hues/green/light/03 */
       --nav-active-color:   #00825C; /* contentOnAccentSubtle  = hues/green/light/11 */
+      --bg-secondary:     #F7F7F7; /* backgroundSecondary = new-neutrals/light/2 */
       --swatch-border: rgba(0,0,0,0.07);
       --shadow:        rgba(0,0,0,0.10);
     }
@@ -839,7 +840,7 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="mode-dropdown-menu" id="modeDropdownMenu">
-        <div class="mode-dropdown-option active" data-mode="dark">Light</div>
+        <div class="mode-dropdown-option" data-mode="light">Light</div>
         <div class="mode-dropdown-option active" data-mode="dark">Dark</div>
       </div>
     </div>
@@ -2195,7 +2196,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T08:58';
+  const LAST_UPDATED = '2026-05-02T10:47';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
