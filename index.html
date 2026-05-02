@@ -996,10 +996,12 @@
           <h2 class="section-heading">Data Viz</h2>
           <p class="section-desc">Raw color values for charts, graphs, and data visualization. Each family has three variants: emphasis (high contrast), base, and subtle (background tint). Click any row to copy its token name.</p>
         </div>
-        <div id="dataviz-palette"></div>
-      </div>
-      <div style="margin-top:40px;">
-        <div class="role-groups" id="dataviz-colors-all-groups"></div>
+        <div>
+          <div class="role-group" style="overflow:hidden;">
+            <div id="dataviz-palette"></div>
+          </div>
+          <div class="role-groups" id="dataviz-colors-all-groups" style="margin-top:20px;"></div>
+        </div>
       </div>
     </div>
 
@@ -1030,11 +1032,6 @@
           <p class="section-desc">Use-case tokens for borders, dividers, and outlines. Click any row to copy the token name.</p>
         </div>
         <div class="role-groups" id="border-groups"></div>
-      </div>
-    </div>
-
-    <!-- Data Viz Colors — one shared container, navigated per sub-section -->
-        <div class="role-groups" id="dataviz-colors-all-groups"></div>
       </div>
     </div>
 
@@ -2198,7 +2195,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T08:44';
+  const LAST_UPDATED = '2026-05-02T08:52';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
