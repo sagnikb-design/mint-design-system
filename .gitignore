@@ -1,4 +1,4 @@
-assets/
+# assets/ — removed so SVGs can be tracked
 token-screenshots/
 typography/*.pdf
 .DS_Store

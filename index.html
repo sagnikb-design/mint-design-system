@@ -2,7 +2,7 @@
 <html lang="en" data-mode="light">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="logos/favicon.png">
+  <link rel="icon" type="image/png" href="logos/newfavicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Groww Design System</title>
   <style>
@@ -319,6 +319,8 @@
     }
 
     /* ── Brand dropdown ── */
+    :root[data-mode="light"] { --check-filter: none; }
+    :root[data-mode="dark"]  { --check-filter: invert(1) brightness(1.4); }
     .brand-dropdown { position: relative; }
 
     .brand-trigger {
@@ -852,7 +854,10 @@
 <header class="header">
   <div class="header-left">
     <img src="logos/groww_invest.png" alt="Groww" style="width:24px;height:24px;border-radius:6px;object-fit:contain;">
-    <span class="logo">Mint Design System</span>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <span class="logo">Mint Design System</span>
+      <span id="versionBadge" style="font-family:'GrowwSans',sans-serif;font-size:10px;font-weight:400;color:var(--text-muted);letter-spacing:0;line-height:1;"></span>
+    </div>
   </div>
   <div class="header-right">
     <!-- Mode dropdown (mobile only) -->
@@ -879,13 +884,13 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="brand-menu" id="brandMenu">
-        <div class="brand-option" data-value="groww-credit"   data-logo="logos/groww_credit.png"  data-name="Credit">  <img src="logos/groww_credit.png"  alt=""> <span>Credit</span>    <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
-        <div class="brand-option" data-value="groww-invest"   data-logo="logos/groww_invest.png"  data-name="Invest">  <img src="logos/groww_invest.png"  alt=""> <span>Invest</span>    <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
-        <div class="brand-option" data-value="groww-mf-prime" data-logo="logos/groww_prime.png"   data-name="Prime">  <img src="logos/groww_prime.png"   alt=""> <span>Prime</span>     <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
-        <div class="brand-option" data-value="W"              data-logo="logos/W-logo-spaced.png" data-name="W">      <img src="logos/W-logo-spaced.png" alt=""> <span>W</span>          <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg></div>
+        <div class="brand-option" data-value="groww-credit"   data-logo="logos/groww_credit.png"  data-name="Credit">  <img src="logos/groww_credit.png"  alt=""> <span>Credit</span>    <img class="brand-check" src="assets/checkmark-circle-02.svg" alt="selected" style="width:16px;height:16px;filter:var(--check-filter);"></div>
+        <div class="brand-option" data-value="groww-invest"   data-logo="logos/groww_invest.png"  data-name="Invest">  <img src="logos/groww_invest.png"  alt=""> <span>Invest</span>    <img class="brand-check" src="assets/checkmark-circle-02.svg" alt="selected" style="width:16px;height:16px;filter:var(--check-filter);"></div>
+        <div class="brand-option" data-value="groww-mf-prime" data-logo="logos/groww_prime.png"   data-name="Prime">  <img src="logos/groww_prime.png"   alt=""> <span>Prime</span>     <img class="brand-check" src="assets/checkmark-circle-02.svg" alt="selected" style="width:16px;height:16px;filter:var(--check-filter);"></div>
+        <div class="brand-option" data-value="W"              data-logo="logos/W-logo-spaced.png" data-name="W">      <img src="logos/W-logo-spaced.png" alt=""> <span>W</span>          <img class="brand-check" src="assets/checkmark-circle-02.svg" alt="selected" style="width:16px;height:16px;filter:var(--check-filter);"></div>
         <div class="brand-option" data-value="915" data-logo="logos/915.png" data-name="915" aria-label="915 brand — coming soon">
           <img src="logos/915.png" alt=""> <span>915</span>
-          <svg class="brand-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 8 6 12 14 4"/></svg>
+          <img class="brand-check" src="assets/checkmark-circle-02.svg" alt="selected" style="width:16px;height:16px;filter:var(--check-filter);">
           <span class="brand-coming-soon" aria-hidden="true">Soon</span>
         </div>
       </div>
@@ -2227,7 +2232,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T14:27';
+  const LAST_UPDATED = '2026-05-02T15:18';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },

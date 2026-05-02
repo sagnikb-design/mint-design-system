@@ -2,9 +2,8 @@
 
 ## Auto-update rule: LAST_UPDATED
 
-**Before every `git push` to this repo, update the `LAST_UPDATED` constant in `index.html` to the current date AND time.**
+**Before every `git push`, update the `LAST_UPDATED` constant in `index.html` to the current date AND time.**
 
-The constant is on this line:
 ```js
 const LAST_UPDATED = 'YYYY-MM-DDTHH:MM';
 ```
@@ -12,19 +11,41 @@ const LAST_UPDATED = 'YYYY-MM-DDTHH:MM';
 Steps:
 1. Get today's date + current time in `YYYY-MM-DDTHH:MM` format (24h)
 2. Replace the value in `index.html`
-3. Stage the change (`git add index.html`)
-4. Include it in the commit before pushing
+3. Stage and include in the commit
 
-This ensures the "Updated DD/MM/YYYY · HH:MM" label in the header and sidebar always reflects the most recent deployment.
+---
+
+## MD file versioning rule
+
+The `VERSION` constant in `index.html` (`const VERSION = 'v0.10'`) controls the filename of downloaded MD files (`mint-ds-invest-v0.10.md`).
+
+**This version should only be bumped when changes are made to `design-system.md` or `typography-rules.md` — NOT for website/UI changes.**
+
+### Version format: `vMAJOR.MINOR`
+
+| Change type | Action | Example |
+|-------------|--------|---------|
+| Major release (new token category, breaking change) | Bump MAJOR, reset MINOR to 00 | v0.10 → v1.00 |
+| New tokens added or token values changed | Bump MINOR by 1 | v0.10 → v0.11 |
+| Documentation wording / rules updated | Bump MINOR by 1 | v0.11 → v0.12 |
+| Website/UI changes only | No version bump | stays v0.10 |
+
+### When bumping the version:
+1. Update `const VERSION = 'vX.XX'` in `index.html`
+2. Update the `> **Status:** ...` line at the top of `design-system.md`
+
+---
 
 ## Commit messages
 
-**Never include a Co-Authored-By line in commit messages.** Keep commit messages concise and clean.
+**Never include a Co-Authored-By line.** Keep commit messages concise and clean.
+
+---
 
 ## Project info
 
 - **Repo:** github.com/SagnikBagchi23/mint-design-system
 - **Live URL:** https://mint-design-system.vercel.app
 - **Server:** runs locally at http://localhost:3333 (`python3 -m http.server 3333` from the project dir)
-- **Version:** v0.10 — bump `VERSION` constant in `index.html` for new releases
-- **Git email:** sagnikbagchi2301@gmail.com
+- **Current VERSION:** v0.10 (MD downloads only — website version is separate)
+- **Git email:** sagnikb@groww.in
