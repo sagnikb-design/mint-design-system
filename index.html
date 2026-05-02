@@ -1859,7 +1859,7 @@
         const moreHtml = remaining > 0
           ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:1;align-self:center;white-space:nowrap;">+${remaining}</span>`
           : '';
-        preview = `<div class="overview-dots" style="align-items:center;gap:4px;">${dotHtml}${moreHtml}</div>`;
+        preview = `<div class="overview-dots" style="margin-top:84px;align-items:center;gap:4px;">${dotHtml}${moreHtml}</div>`;
       }
 
       return `<div class="overview-card" onclick="jumpTo('${c.id}')">
@@ -2195,7 +2195,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T07:52';
+  const LAST_UPDATED = '2026-05-02T08:00';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
@@ -2294,7 +2294,18 @@ ${secIS}`;
   }
 
   /* ── Init ── */
-  document.getElementById("lastUpdatedBadge").textContent = `Updated ${LAST_UPDATED}`;
+  // Format: YYYY-MM-DDTHH:MM → DD/MM/YYYY and HH:MM
+  const [_dp, _tp] = LAST_UPDATED.split('T');
+  const [_y, _m, _d] = _dp.split('-');
+  const _dateStr = `${_d}/${_m}/${_y}`;
+  const _timeStr = _tp || '';
+  document.getElementById('lastUpdatedBadge').textContent = _timeStr
+    ? `Updated ${_dateStr} · ${_timeStr}`
+    : `Updated ${_dateStr}`;
+  const _sidebarDate = document.getElementById('sidebarDate');
+  if (_sidebarDate) _sidebarDate.textContent = _timeStr
+    ? `Last updated at ${_timeStr} on ${_dateStr}`
+    : `Last updated ${_dateStr}`;
   render();
   // Set indicator to the active nav item after layout is ready
   requestAnimationFrame(() => {
