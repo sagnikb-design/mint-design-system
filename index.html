@@ -492,6 +492,7 @@
       border-radius: 12px; padding: 16px 18px 20px;
       cursor: pointer; transition: border-color 0.12s, background 0.12s;
       display: flex; flex-direction: column;
+      height: 144px;
     }
     .overview-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
     .overview-card-name { font-size: 10px; font-weight: 500; font-family: 'Sohne', sans-serif; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 2px; }
@@ -1859,7 +1860,7 @@
         const moreHtml = remaining > 0
           ? `<span style="font-family:'Sohne',sans-serif;font-size:10px;font-weight:500;color:var(--text-muted);line-height:1;align-self:center;white-space:nowrap;">+${remaining}</span>`
           : '';
-        preview = `<div class="overview-dots" style="margin-top:84px;align-items:center;gap:4px;">${dotHtml}${moreHtml}</div>`;
+        preview = `<div class="overview-dots" style="align-items:center;gap:4px;">${dotHtml}${moreHtml}</div>`;
       }
 
       return `<div class="overview-card" onclick="jumpTo('${c.id}')">
@@ -2195,7 +2196,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T08:00';
+  const LAST_UPDATED = '2026-05-02T08:04';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
