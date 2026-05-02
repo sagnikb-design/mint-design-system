@@ -2058,14 +2058,13 @@
 
   /* ── Waterfall stagger (same mechanism as dropdown) ── */
   function staggerIn(section) {
-    // Targets: structural blocks, not every leaf — keeps total count manageable
+    // Targets: structural blocks only — outer containers, not inner rows
     const targets = [
       ...section.querySelectorAll('.section-heading, .section-desc, .overview-total'),
       ...section.querySelectorAll('.overview-grid'),
       ...section.querySelectorAll('.color-group, .static-chip'),
       ...section.querySelectorAll('.role-group'),
       ...section.querySelectorAll('.type-row'),
-      ...section.querySelectorAll('.dv-row:not(.dv-header)'),
     ];
 
     const STEP = 25;   // ms per item — lighter stagger for type rows
@@ -2196,7 +2195,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T11:05';
+  const LAST_UPDATED = '2026-05-02T11:42';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
