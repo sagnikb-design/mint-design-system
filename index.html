@@ -683,10 +683,10 @@
     .mode-dropdown-option.active { color: var(--text-accent); }
 
     .brand-coming-soon {
-      font-family: 'Sohne', sans-serif; font-size: 9px; font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0; line-height: 1;
+      font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em; line-height: 12px;
       background: #F3F8E7; color: #697832;
-      padding: 4px 4px; border-radius: 5px;
+      padding: 2px 6px; border-radius: 4px;
       white-space: nowrap; display: flex; align-items: center;
     }
     :root[data-mode="dark"] .brand-coming-soon {
@@ -2254,7 +2254,11 @@ ${secIS}`;
       .then(text => {
         // Replace the generic Section 4 with brand-specific one
         const brandSection4 = generateBrandSection4(brand);
-        const filtered = text.replace(/^## 4\. Brand Semantics[\s\S]*?(?=^## 5\.)/m, brandSection4 + '\n\n---\n\n');
+        const s4 = text.indexOf('## 4. Brand Semantics');
+        const s5 = text.indexOf('## 5. Data Viz');
+        const filtered = (s4 !== -1 && s5 !== -1)
+          ? text.slice(0, s4) + brandSection4 + '\n\n---\n\n' + text.slice(s5)
+          : text;
         const content = header + filtered;
         const filename = `mint-ds-${meta.slug}-${VERSION}.md`;
         const a = document.createElement('a');
