@@ -900,7 +900,11 @@
         <line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/>
       </svg>
     </button>
-    <!-- Desktop download button -->
+    <!-- Desktop download buttons -->
+    <button class="dl-btn dl-btn-desktop" id="dlRulesBtnDesktop" onclick="downloadRules()" style="background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
+      <span id="rulesBtnLabel">rules-invest-v1.0.md</span>
+    </button>
     <button class="dl-btn dl-btn-desktop" id="dlBtnDesktop" onclick="downloadMd()">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
       <span id="dlBtnLabel">mint-v0.10.md</span>
@@ -908,6 +912,11 @@
   </div>
 </header>
 
+<!-- Mobile sticky download buttons -->
+<button class="dl-btn dl-btn-mobile" id="dlRulesBtnMobile" onclick="downloadRules()" style="bottom:80px;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);box-shadow:none;">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
+  <span id="rulesBtnLabelMobile">rules-invest-v1.0.md</span>
+</button>
 <!-- Mobile sticky download button -->
 <button class="dl-btn dl-btn-mobile" id="dlBtnMobile" onclick="downloadMd()">
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
@@ -2240,9 +2249,28 @@
     if (el2) el2.textContent = label;
   }
 
+  const RULES_VERSION = 'v1.0';
+
+  /* ── Download Rules ── */
+  function downloadRules() {
+    const meta = BRAND_META[brand] || BRAND_META['groww-invest'];
+    const slug = meta.slug;
+    const filename = 'rules-' + slug + '-' + RULES_VERSION + '.md';
+    fetch(filename)
+      .then(function(r) { if (!r.ok) throw new Error('not found'); return r.text(); })
+      .then(function(text) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      })
+      .catch(function() { alert('Rules not yet available for ' + meta.name + '. Only Groww Invest rules are published so far.'); });
+  }
+
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T16:28';
+  const LAST_UPDATED = '2026-05-02T17:01';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
