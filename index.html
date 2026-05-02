@@ -138,7 +138,7 @@
 
     /* ── Sidebar ── */
     .sidebar {
-      width: 236px; min-width: 236px;
+      width: 236px; min-width: 236px; padding-bottom: 80px;
       border-right: 1px solid var(--border);
       padding: 20px 0;
       overflow-y: auto;
@@ -374,6 +374,7 @@
 
     /* ── Brand dropdown ── */
     .role-groups { display: flex; flex-direction: column; gap: 20px; }
+    .section-layout .role-groups, .section-layout > div:last-child { padding-right: 32px; }
 
     .role-group {
       border: 1px solid var(--border);
@@ -434,15 +435,14 @@
     .type-group { margin-bottom: 32px; }
 
     .type-row {
-      padding: 14px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      border-radius: 8px;
-      transition: background 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
-      will-change: background;
+      transition: opacity 120ms ease;
     }
-    .type-row:hover { background: var(--surface-2); }
-    .type-row:active { transform: scale(0.995); transition: transform 100ms var(--ease-out); }
+    .type-row:hover { opacity: 0.72; }
+    .type-row:hover .type-sample { color: var(--text-primary); }
+    .type-row:active { transform: scale(0.998); }
 
     .type-row-header {
       display: flex; align-items: baseline; justify-content: space-between;
@@ -698,6 +698,23 @@
       touch-action: manipulation;
     }
 
+    /* ── Sidebar footer ── */
+    .sidebar-footer {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 16px 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-header);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .sidebar-footer-name {
+      font-family: 'Sohne', sans-serif; font-size: 12px; font-weight: 500;
+      color: var(--text-primary); letter-spacing: 0;
+    }
+    .sidebar-footer-date {
+      font-family: 'GrowwSans', sans-serif; font-size: 10px; font-weight: 400;
+      color: var(--text-muted); letter-spacing: 0;
+    }
+
     /* ── Hamburger ── */
     .hamburger {
       display: none; align-items: center; justify-content: center;
@@ -891,6 +908,10 @@
       <div class="nav-item" data-section="border"><span class="nav-dot"></span>Border</div>
     </div>
 
+    <div class="sidebar-footer">
+      <span class="sidebar-footer-name">Built by Sagnik</span>
+      <span class="sidebar-footer-date" id="sidebarDate"></span>
+    </div>
   </nav>
 
   <main class="main">
