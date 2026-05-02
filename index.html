@@ -2,7 +2,7 @@
 <html lang="en" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="logos/groww_invest.png">
+  <link rel="icon" type="image/png" href="logos/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Groww Design System</title>
   <style>
@@ -2196,7 +2196,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T08:36';
+  const LAST_UPDATED = '2026-05-02T08:41';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
@@ -2298,7 +2298,7 @@ ${secIS}`;
   // Format: YYYY-MM-DDTHH:MM → DD/MM/YYYY and h:MM AM/PM
   const [_dp, _tp] = LAST_UPDATED.split('T');
   const [_y, _m, _d] = _dp.split('-');
-  const _dateStr = `${_d}/${_m}/${_y}`;
+  const _dateStr = `${Number(_d)}/${Number(_m)}/${_y}`;
   let _timeStr = '';
   if (_tp) {
     const [_h, _min] = _tp.split(':').map(Number);
