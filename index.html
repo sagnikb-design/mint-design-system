@@ -122,7 +122,20 @@
       border-radius: 8px;
       padding: 3px;
       gap: 2px;
+      position: relative;
       transition: background 0.2s, border-color 0.2s;
+    }
+    .mode-pill {
+      position: absolute;
+      top: 3px; left: 3px;
+      height: calc(100% - 6px);
+      background: var(--bg-header);
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+                  width 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     .mode-btn {
@@ -131,10 +144,11 @@
       border-radius: 6px; cursor: pointer;
       font-family: 'Sohne', sans-serif; font-size: 10px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.2em;
-      transition: background 120ms ease, color 120ms ease, transform 100ms var(--ease-out);
+      position: relative; z-index: 1;
+      transition: color 120ms ease, transform 100ms var(--ease-out);
     }
     .mode-btn:active { transform: scale(0.96); }
-    .mode-btn.active { background: var(--bg-header); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+    .mode-btn.active { color: var(--text-primary); }
 
     /* ── Layout ── */
     .layout { display: flex; height: calc(100vh - 52px); }
@@ -443,6 +457,10 @@
     .role-group .dv-row:last-child { border-bottom: none; }
 
     .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      align-items: center;
+      gap: 24px;
       padding: 16px 32px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
@@ -849,7 +867,8 @@
       </div>
     </div>
     <!-- Mode pill (desktop only) -->
-    <div class="mode-toggle">
+    <div class="mode-toggle" id="modeToggle">
+      <div class="mode-pill" id="modePill"></div>
       <button class="mode-btn active" data-mode="light">Light</button>
       <button class="mode-btn" data-mode="dark">Dark</button>
     </div>
@@ -1939,15 +1958,9 @@
         const weightLabel = t.weight === 500 ? (group === 'body' ? 'Medium' : '500') : 'Regular';
         return `
           <div class="type-row" style="animation-delay:${i * 30}ms" onclick="copyText('${t.name}')">
-            <div class="type-row-header">
-              <div class="type-row-left">
-                <span class="type-row-name">${t.name}</span>
-                ${t.usage ? `<span class="type-row-usage">${t.usage}</span>` : ''}
-              </div>
-              <div class="type-meta">
-                <span class="type-meta-size">${t.size}/${t.lh}</span>
-                <span class="type-meta-detail">${weightLabel} · ${fontLabel}</span>
-              </div>
+            <div class="type-row-left">
+              <span class="type-row-name">${t.name}</span>
+              ${t.usage ? `<span class="type-row-usage">${t.usage}</span>` : ''}
             </div>
             <div class="type-sample${isEyebrow ? ' eyebrow' : ''}" style="
               font-family:'${t.font}',sans-serif;
@@ -1957,6 +1970,10 @@
               letter-spacing:${t.letterSpacing || '0'};
               text-transform:${t.textTransform || 'none'};
             ">${SAMPLE[group]}</div>
+            <div class="type-meta">
+              <span class="type-meta-size">${t.size}/${t.lh}</span>
+              <span class="type-meta-detail">${weightLabel} · ${fontLabel}</span>
+            </div>
           </div>`;
       }).join('');
     }
@@ -2102,6 +2119,16 @@
   });
 
   /* ── Mode toggle (desktop pill) ── */
+
+  /* ── Mode toggle sliding pill ── */
+  function updateModePill(activeBtn, instant) {
+    const pill = document.getElementById('modePill');
+    if (!pill || !activeBtn) return;
+    if (instant) pill.style.transition = 'none';
+    pill.style.width  = activeBtn.offsetWidth + 'px';
+    pill.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+    if (instant) requestAnimationFrame(() => { pill.style.transition = ''; });
+  }
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       setMode(btn.dataset.mode);
@@ -2133,6 +2160,7 @@
     document.documentElement.dataset.mode = m;
     // Sync pill
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    updateModePill(document.querySelector('.mode-btn.active'));
     // Sync dropdown
     modeDropdownLabel.textContent = m.charAt(0).toUpperCase() + m.slice(1);
     document.querySelectorAll('.mode-dropdown-option').forEach(o => o.classList.toggle('active', o.dataset.mode === m));
@@ -2199,7 +2227,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T14:20';
+  const LAST_UPDATED = '2026-05-02T14:27';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
@@ -2314,6 +2342,7 @@ ${secIS}`;
   if (_sidebarDate) _sidebarDate.textContent = _timeStr
     ? `Last updated at ${_timeStr} on ${_dateStr}`
     : `Last updated ${_dateStr}`;
+  updateModePill(document.querySelector('.mode-btn.active'), true);
   render();
   // Set indicator to the active nav item after layout is ready
   requestAnimationFrame(() => {
