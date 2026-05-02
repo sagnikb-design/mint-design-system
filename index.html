@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,7 +31,7 @@
        Dark:   backgroundPrimary=dark/1, SurfaceZ1=dark/2, SurfaceZ2=dark/3
                borderPrimary=dark/4, contentPrimary=dark/12, Secondary=10, Tertiary=9
     ── */
-    :root[data-mode="light"] {
+    :root[data-mode="dark"] {
       --bg:            #F7F7F7; /* backgroundSecondary — page canvas */
       --bg-header:     #FFFFFF; /* backgroundSurfaceZ1 */
       --surface:       #FFFFFF; /* backgroundSurfaceZ1 */
@@ -837,13 +837,13 @@
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="mode-dropdown-menu" id="modeDropdownMenu">
-        <div class="mode-dropdown-option active" data-mode="light">Light</div>
-        <div class="mode-dropdown-option" data-mode="dark">Dark</div>
+        <div class="mode-dropdown-option active" data-mode="dark">Light</div>
+        <div class="mode-dropdown-option active" data-mode="dark">Dark</div>
       </div>
     </div>
     <!-- Mode pill (desktop only) -->
     <div class="mode-toggle">
-      <button class="mode-btn active" data-mode="light">Light</button>
+      <button class="mode-btn active" data-mode="dark">Light</button>
       <button class="mode-btn" data-mode="dark">Dark</button>
     </div>
     <div class="brand-dropdown" id="brandDropdown">
@@ -1333,7 +1333,7 @@
   };
 
   /* ── State ── */
-  let mode = 'light';
+  let mode = 'dark';
   let brand = 'groww-invest';
 
   /* ── Helpers ── */
@@ -2196,7 +2196,7 @@
 
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T08:04';
+  const LAST_UPDATED = '2026-05-02T08:06';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
@@ -2295,11 +2295,17 @@ ${secIS}`;
   }
 
   /* ── Init ── */
-  // Format: YYYY-MM-DDTHH:MM → DD/MM/YYYY and HH:MM
+  // Format: YYYY-MM-DDTHH:MM → DD/MM/YYYY and h:MM AM/PM
   const [_dp, _tp] = LAST_UPDATED.split('T');
   const [_y, _m, _d] = _dp.split('-');
   const _dateStr = `${_d}/${_m}/${_y}`;
-  const _timeStr = _tp || '';
+  let _timeStr = '';
+  if (_tp) {
+    const [_h, _min] = _tp.split(':').map(Number);
+    const _ampm = _h >= 12 ? 'PM' : 'AM';
+    const _h12 = _h % 12 || 12;
+    _timeStr = `${_h12}:${String(_min).padStart(2,'0')} ${_ampm}`;
+  }
   document.getElementById('lastUpdatedBadge').textContent = _timeStr
     ? `Updated ${_dateStr} · ${_timeStr}`
     : `Updated ${_dateStr}`;
