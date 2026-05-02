@@ -827,7 +827,6 @@
   <div class="header-left">
     <img src="logos/groww_invest.png" alt="Groww" style="width:24px;height:24px;border-radius:6px;object-fit:contain;">
     <span class="logo">Mint Design System</span>
-    <span id="lastUpdatedBadge" style="font-family:'GrowwSans',sans-serif;font-size:10px;font-weight:400;color:var(--text-muted);letter-spacing:0;"></span>
   </div>
   <div class="header-right">
     <!-- Mode dropdown (mobile only) -->
@@ -2306,9 +2305,7 @@ ${secIS}`;
     const _h12 = _h % 12 || 12;
     _timeStr = `${_h12}:${String(_min).padStart(2,'0')} ${_ampm}`;
   }
-  document.getElementById('lastUpdatedBadge').textContent = _timeStr
-    ? `Updated ${_dateStr} · ${_timeStr}`
-    : `Updated ${_dateStr}`;
+
   const _sidebarDate = document.getElementById('sidebarDate');
   if (_sidebarDate) _sidebarDate.textContent = _timeStr
     ? `Last updated at ${_timeStr} on ${_dateStr}`
