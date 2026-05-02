@@ -903,7 +903,7 @@
     <!-- Desktop download button -->
     <button class="dl-btn dl-btn-desktop" id="dlBtnDesktop" onclick="downloadMd()">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
-      Download MD
+      <span id="dlBtnLabel">mint-v0.10.md</span>
     </button>
   </div>
 </header>
@@ -911,7 +911,7 @@
 <!-- Mobile sticky download button -->
 <button class="dl-btn dl-btn-mobile" id="dlBtnMobile" onclick="downloadMd()">
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 13h10"/></svg>
-  Download MD file
+  <span id="dlBtnLabelMobile">mint-v0.10.md</span>
 </button>
 
 <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
@@ -2220,6 +2220,7 @@
 
       // W brand always switches to dark mode
       if (brand === 'W') setMode('dark');
+      updateDlLabel();
 
       render();
     });
@@ -2230,9 +2231,18 @@
   // Set initial active state
   document.querySelector('.brand-option[data-value="groww-invest"]').classList.add('active');
 
+  function updateDlLabel() {
+    const meta = BRAND_META[brand] || BRAND_META['groww-invest'];
+    const label = `mint-${meta.slug}-${VERSION}.md`;
+    const el1 = document.getElementById('dlBtnLabel');
+    const el2 = document.getElementById('dlBtnLabelMobile');
+    if (el1) el1.textContent = label;
+    if (el2) el2.textContent = label;
+  }
+
   /* ── Download MD ── */
   const VERSION      = 'v0.10';
-  const LAST_UPDATED = '2026-05-02T15:18';
+  const LAST_UPDATED = '2026-05-02T15:24';
 
   const BRAND_META = {
     'groww-invest':   { name: 'Groww Invest',   slug: 'invest'   },
@@ -2348,6 +2358,7 @@ ${secIS}`;
     ? `Last updated at ${_timeStr} on ${_dateStr}`
     : `Last updated ${_dateStr}`;
   updateModePill(document.querySelector('.mode-btn.active'), true);
+  updateDlLabel();
   render();
   // Set indicator to the active nav item after layout is ready
   requestAnimationFrame(() => {
