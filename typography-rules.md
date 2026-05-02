@@ -15,6 +15,7 @@
 | **Groww Sans** | `GrowwSans-Regular.otf` / `GrowwSans-Medium.otf` | All body text | 400 (Regular) · 500 (Medium) |
 
 > **Hard constraint:** Never use Sohne at any weight other than 500. Never use Sohne for body or paragraph text.
+> **Weight 535 rule:** Groww Sans "Medium" may appear as weight 535 in variable font outputs (Figma, prototyping tools). Always replace 535 with 500 — they are the same visual weight. The static font file (GrowwSans-Medium.otf) is weight 500.
 
 ---
 

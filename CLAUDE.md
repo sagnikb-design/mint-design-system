@@ -36,6 +36,10 @@ The `VERSION` constant in `index.html` (`const VERSION = 'v0.10'`) controls the 
 
 ---
 
+## Font weight rule
+
+**Never output or document font weight 535.** Groww Sans Medium may appear as 535 in variable font exports from Figma. Always replace with 500. This applies to any generated code, documentation, or token values.
+
 ## Commit messages
 
 **Never include a Co-Authored-By line.** Keep commit messages concise and clean.
